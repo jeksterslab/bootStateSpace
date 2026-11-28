@@ -206,11 +206,11 @@ At the moment, the function only supports
 
 The measurement model is given by
 \deqn{
-    \mathbf{y}_{i, t}
+    \boldsymbol{y}_{i, t}
     =
     \boldsymbol{\eta}_{i, t}
   }
-where \eqn{\mathbf{y}_{i, t}}
+where \eqn{\boldsymbol{y}_{i, t}}
 represents a vector of observed variables
 and \eqn{\boldsymbol{\eta}_{i, t}}
 a vector of latent variables
@@ -236,7 +236,7 @@ The dynamic structure is given by
     \sim
     \mathcal{N}
     \left(
-    \mathbf{0},
+    \boldsymbol{0},
     \boldsymbol{\Psi}
     \right)
   }
@@ -279,16 +279,16 @@ is given by
     \boldsymbol{\zeta}_{i, t}
     =
     \boldsymbol{\Psi}^{\frac{1}{2}}
-    \mathbf{z}_{i, t},
+    \boldsymbol{z}_{i, t},
     \quad
     \mathrm{with}
     \quad
-    \mathbf{z}_{i, t}
+    \boldsymbol{z}_{i, t}
     \sim
     \mathcal{N}
     \left(
-    \mathbf{0},
-    \mathbf{I}
+    \boldsymbol{0},
+    \boldsymbol{I}
     \right)
   }
 where
@@ -304,7 +304,7 @@ where
 
 The measurement model is given by
 \deqn{
-    \mathbf{y}_{i, t}
+    \boldsymbol{y}_{i, t}
     =
     \boldsymbol{\eta}_{i, t} .
   }
@@ -319,7 +319,7 @@ The dynamic structure is given by
     \boldsymbol{\eta}_{i, t - 1}
     +
     \boldsymbol{\Gamma}
-    \mathbf{x}_{i, t}
+    \boldsymbol{x}_{i, t}
     +
     \boldsymbol{\zeta}_{i, t},
     \quad
@@ -329,12 +329,12 @@ The dynamic structure is given by
     \sim
     \mathcal{N}
     \left(
-    \mathbf{0},
+    \boldsymbol{0},
     \boldsymbol{\Psi}
     \right)
   }
 where
-\eqn{\mathbf{x}_{i, t}} represents a vector of covariates
+\eqn{\boldsymbol{x}_{i, t}} represents a vector of covariates
 at time \eqn{t} and individual \eqn{i},
 and \eqn{\boldsymbol{\Gamma}} the coefficient matrix
 linking the covariates to the latent variables.
