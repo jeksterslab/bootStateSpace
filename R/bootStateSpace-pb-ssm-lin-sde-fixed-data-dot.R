@@ -66,7 +66,7 @@
     invisible()
   }
   tryCatch(
-    {
+    expr = {
       if (file.exists(fn)) {
         readRDS(
           file = fn

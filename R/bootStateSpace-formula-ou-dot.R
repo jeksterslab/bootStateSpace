@@ -2,17 +2,17 @@
                        intercept) {
   if (intercept) {
     formula <- lapply(
-      X = seq_len(p),
+      X = seq_len(length.out = p),
       FUN = function(i) {
         terms <- paste0(
           "(phi_",
           i,
           "_",
-          seq_len(p),
+          seq_len(length.out = p),
           " * (eta_",
-          seq_len(p),
+          seq_len(length.out = p),
           " - mu_",
-          seq_len(p),
+          seq_len(length.out = p),
           "_1",
           "))",
           collapse = " + "
@@ -27,16 +27,16 @@
     )
   } else {
     formula <- lapply(
-      X = seq_len(p),
+      X = seq_len(length.out = p),
       FUN = function(i) {
         terms <- paste0(
           "(",
           "phi_",
           i,
           "_",
-          seq_len(p),
+          seq_len(length.out = p),
           " * eta_",
-          seq_len(p),
+          seq_len(length.out = p),
           ")",
           collapse = " + "
         )

@@ -75,7 +75,7 @@
 
 \section*{Description}
 
-Provides a streamlined and user-friendly framework for bootstrapping in state space models, particularly when the number of subjects/units (n) exceeds one, a scenario commonly encountered in social and behavioral sciences. The parametric bootstrap implemented here was developed and applied in \Textcite{Pesigan-Russell-Chow-2025o}.
+Provides a streamlined and user-friendly framework for bootstrapping in state space models, particularly when the number of subjects/units (n) exceeds one, a scenario commonly encountered in social and behavioral sciences. The parametric bootstrap implemented here was developed and applied in \Textcite{Pesigan-Russell-Chow-2025a}.
 
 \section*{Installation}
 
@@ -99,11 +99,11 @@ for package documentation.
 
 \section*{Citation}
 
-To cite \texttt{bootStateSpace} in publications, please cite \Textcite{Pesigan-Russell-Chow-2025o}.
+To cite \texttt{bootStateSpace} in publications, please cite \Textcite{Pesigan-Russell-Chow-2025a}.
 
 \nocite{RCoreTeam-2025}
 
-\nocite{Pesigan-Russell-Chow-2025o}
+\nocite{Pesigan-Russell-Chow-2025a}
 
 \printbibliography
 

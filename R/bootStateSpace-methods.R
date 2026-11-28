@@ -19,7 +19,7 @@
 #'
 #' @examples
 #' \dontrun{
-#' # prepare parameters
+#' # Prepare parameters --------------------------------------------------------
 #' ## number of individuals
 #' n <- 5
 #' ## time points
@@ -34,6 +34,7 @@
 #' psi <- 0.001 * diag(p)
 #' psi_l <- t(chol(psi))
 #'
+#' # Parametric bootstrap ------------------------------------------------------
 #' path <- tempdir()
 #'
 #' pb <- PBSSMVARFixed(
@@ -51,10 +52,13 @@
 #'   ncores = 1, # consider using multiple cores
 #'   seed = 42
 #' )
+#'
+#' # Methods -------------------------------------------------------------------
 #' print(pb)
 #' print(pb, type = "bc")
 #' }
 #'
+#' @inherit PBSSMFixed references
 #' @keywords methods
 #' @export
 print.bootstatespace <- function(x,
@@ -98,7 +102,7 @@ print.bootstatespace <- function(x,
 #'
 #' @examples
 #' \dontrun{
-#' # prepare parameters
+#' # Prepare parameters --------------------------------------------------------
 #' ## number of individuals
 #' n <- 5
 #' ## time points
@@ -113,6 +117,7 @@ print.bootstatespace <- function(x,
 #' psi <- 0.001 * diag(p)
 #' psi_l <- t(chol(psi))
 #'
+#' # Parametric bootstrap ------------------------------------------------------
 #' path <- tempdir()
 #'
 #' pb <- PBSSMVARFixed(
@@ -130,10 +135,13 @@ print.bootstatespace <- function(x,
 #'   ncores = 1, # consider using multiple cores
 #'   seed = 42
 #' )
+#'
+#' # Methods -------------------------------------------------------------------
 #' summary(pb)
 #' summary(pb, type = "bc")
 #' }
 #'
+#' @inherit PBSSMFixed references
 #' @keywords methods
 #' @export
 summary.bootstatespace <- function(object,
@@ -170,7 +178,7 @@ summary.bootstatespace <- function(object,
     x = ci,
     which = "digits"
   ) <- digits
-  class(ci) <- "summary.bootstatespace"
+  class(x = ci) <- "summary.bootstatespace"
   ci
 }
 
@@ -192,7 +200,7 @@ print.summary.bootstatespace <- function(x,
     which = "type"
   )
   cat("Call:\n")
-  base::print(object$call)
+  base::print(x = object$call)
   if (object$method == "parametric") {
     cat(
       paste0(
@@ -207,8 +215,25 @@ print.summary.bootstatespace <- function(x,
       )
     )
   }
-  print(print_summary)
-  invisible(x)
+  if (!is.null(x = object$exitflag)) {
+    failed <- sum(
+      !(object$exitflag %in% 1:4)
+    )
+    if (failed > 0) {
+      cat(
+        paste0(
+          "Fits that did not converge: ",
+          failed,
+          " of ",
+          length(x = object$exitflag),
+          " (see the exitflag element).",
+          "\n"
+        )
+      )
+    }
+  }
+  print(x = print_summary)
+  invisible(x = x)
 }
 
 #' Sampling Variance-Covariance Matrix Method for an Object of Class
@@ -222,7 +247,7 @@ print.summary.bootstatespace <- function(x,
 #'
 #' @examples
 #' \dontrun{
-#' # prepare parameters
+#' # Prepare parameters --------------------------------------------------------
 #' ## number of individuals
 #' n <- 5
 #' ## time points
@@ -237,6 +262,7 @@ print.summary.bootstatespace <- function(x,
 #' psi <- 0.001 * diag(p)
 #' psi_l <- t(chol(psi))
 #'
+#' # Parametric bootstrap ------------------------------------------------------
 #' path <- tempdir()
 #'
 #' pb <- PBSSMVARFixed(
@@ -254,9 +280,12 @@ print.summary.bootstatespace <- function(x,
 #'   ncores = 1, # consider using multiple cores
 #'   seed = 42
 #' )
+#'
+#' # Methods -------------------------------------------------------------------
 #' vcov(pb)
 #' }
 #'
+#' @inherit PBSSMFixed references
 #' @keywords methods
 #' @export
 vcov.bootstatespace <- function(object,
@@ -275,7 +304,7 @@ vcov.bootstatespace <- function(object,
 #'
 #' @examples
 #' \dontrun{
-#' # prepare parameters
+#' # Prepare parameters --------------------------------------------------------
 #' ## number of individuals
 #' n <- 5
 #' ## time points
@@ -290,6 +319,7 @@ vcov.bootstatespace <- function(object,
 #' psi <- 0.001 * diag(p)
 #' psi_l <- t(chol(psi))
 #'
+#' # Parametric bootstrap ------------------------------------------------------
 #' path <- tempdir()
 #'
 #' pb <- PBSSMVARFixed(
@@ -307,9 +337,12 @@ vcov.bootstatespace <- function(object,
 #'   ncores = 1, # consider using multiple cores
 #'   seed = 42
 #' )
+#'
+#' # Methods -------------------------------------------------------------------
 #' coef(pb)
 #' }
 #'
+#' @inherit PBSSMFixed references
 #' @keywords methods
 #' @export
 coef.bootstatespace <- function(object,
@@ -333,7 +366,7 @@ coef.bootstatespace <- function(object,
 #'
 #' @examples
 #' \dontrun{
-#' # prepare parameters
+#' # Prepare parameters --------------------------------------------------------
 #' ## number of individuals
 #' n <- 5
 #' ## time points
@@ -348,6 +381,7 @@ coef.bootstatespace <- function(object,
 #' psi <- 0.001 * diag(p)
 #' psi_l <- t(chol(psi))
 #'
+#' # Parametric bootstrap ------------------------------------------------------
 #' path <- tempdir()
 #'
 #' pb <- PBSSMVARFixed(
@@ -365,10 +399,13 @@ coef.bootstatespace <- function(object,
 #'   ncores = 1, # consider using multiple cores
 #'   seed = 42
 #' )
+#'
+#' # Methods -------------------------------------------------------------------
 #' confint(pb)
 #' confint(pb, type = "bc")
 #' }
 #'
+#' @inherit PBSSMFixed references
 #' @keywords methods
 #' @export
 confint.bootstatespace <- function(object,
@@ -376,9 +413,9 @@ confint.bootstatespace <- function(object,
                                    level = 0.95,
                                    type = "pc",
                                    ...) {
-  if (is.null(parm)) {
+  if (is.null(x = parm)) {
     parm <- seq_along(
-      object$est
+      along.with = object$est
     )
   }
   ci <- .PBCI(
@@ -386,13 +423,13 @@ confint.bootstatespace <- function(object,
     alpha = 1 - level[1],
     type = type
   )[parm, 4:5, drop = FALSE]
-  varnames <- colnames(ci)
+  varnames <- colnames(x = ci)
   varnames <- gsub(
     pattern = "%",
     replacement = " %",
     x = varnames
   )
-  colnames(ci) <- varnames
+  colnames(x = ci) <- varnames
   ci
 }
 
@@ -400,14 +437,17 @@ confint.bootstatespace <- function(object,
 #'
 #' A generic function for extracting elements from objects.
 #'
+#' @author Ivan Jacob Agaloos Pesigan
+#'
 #' @param object An object.
 #' @param what Character string.
 #' @return A value determined by the specific method for the object's class.
+#' @inherit PBSSMFixed references
 #' @keywords methods
 #' @export
 extract <- function(object,
                     what) {
-  UseMethod("extract")
+  UseMethod(generic = "extract")
 }
 
 #' Extract Method for an Object of Class
@@ -428,7 +468,7 @@ extract <- function(object,
 #'
 #' @examples
 #' \dontrun{
-#' # prepare parameters
+#' # Prepare parameters --------------------------------------------------------
 #' ## number of individuals
 #' n <- 5
 #' ## time points
@@ -443,6 +483,7 @@ extract <- function(object,
 #' psi <- 0.001 * diag(p)
 #' psi_l <- t(chol(psi))
 #'
+#' # Parametric bootstrap ------------------------------------------------------
 #' path <- tempdir()
 #'
 #' pb <- PBSSMVARFixed(
@@ -460,9 +501,12 @@ extract <- function(object,
 #'   ncores = 1, # consider using multiple cores
 #'   seed = 42
 #' )
+#'
+#' # Methods -------------------------------------------------------------------
 #' extract(pb, what = "beta")
 #' }
 #'
+#' @inherit PBSSMFixed references
 #' @keywords methods
 #' @export
 #' @method extract bootstatespace
@@ -474,7 +518,7 @@ extract.bootstatespace <- function(object,
       .Vec2Mat(x = i)
     }
   )
-  if (!is.null(what)) {
+  if (!is.null(x = what)) {
     output <- lapply(
       X = output,
       FUN = function(i) {

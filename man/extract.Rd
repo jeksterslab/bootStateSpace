@@ -17,4 +17,15 @@ A value determined by the specific method for the object's class.
 \description{
 A generic function for extracting elements from objects.
 }
+\references{
+Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).
+Equivalence and differences between structural equation modeling
+and state-space modeling techniques.
+\emph{Structural Equation Modeling: A Multidisciplinary Journal},
+17(2), 303–332.
+\doi{10.1080/10705511003661553}
+}
+\author{
+Ivan Jacob Agaloos Pesigan
+}
 \keyword{methods}

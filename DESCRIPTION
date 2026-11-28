@@ -33,12 +33,18 @@ Roxygen: list(markdown = TRUE)
 Depends:
     R (>= 3.5.0)
 Imports: 
+    Rcpp,
     stats,
-    simStateSpace,
+    simStateSpace (>= 1.2.17),
     dynr
+LinkingTo:
+    Rcpp,
+    RcppArmadillo
 Suggests:
     knitr,
     rmarkdown,
     testthat
 SystemRequirements: GNU GSL (>= 2.5)
-RoxygenNote: 7.3.3.9000
+Remotes:
+    jeksterslab/simStateSpace
+Config/roxygen2/version: 8.1.1.9000

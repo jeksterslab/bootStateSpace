@@ -6,7 +6,7 @@ bibliography: "vignettes.bib"
 csl: https://raw.githubusercontent.com/citation-style-language/styles/master/apa.csl
 nocite: |
   @RCoreTeam-2025
-  @Pesigan-Russell-Chow-2025o
+  @Pesigan-Russell-Chow-2025a
 vignette: >
   %\VignetteIndexEntry{bootStateSpace: Bootstrap for State Space Models}
   %\VignetteEngine{knitr::rmarkdown}
@@ -26,7 +26,7 @@ knitr::opts_chunk$set(
 <!-- badges: start -->
 [![DOI](https://zenodo.org/badge/DOI/10.1037/met0000779.svg)](https://doi.org/10.1037/met0000779)
 [![CRAN Status](https://www.r-pkg.org/badges/version/bootStateSpace)](https://cran.r-project.org/package=bootStateSpace)
-[![R-Universe Status](https://jeksterslab.r-universe.dev/badges/bootStateSpace)](https://jeksterslab.r-universe.dev)
+[![R-Universe Status](https://jeksterslab.r-universe.dev/badges/bootStateSpace)](https://jeksterslab.r-universe.dev/bootStateSpace)
 [![Make Project](https://github.com/jeksterslab/bootStateSpace/actions/workflows/make.yml/badge.svg)](https://github.com/jeksterslab/bootStateSpace/actions/workflows/make.yml)
 [![R-CMD-check](https://github.com/jeksterslab/bootStateSpace/actions/workflows/check-full.yml/badge.svg)](https://github.com/jeksterslab/bootStateSpace/actions/workflows/check-full.yml)
 [![R Package Test Coverage](https://github.com/jeksterslab/bootStateSpace/actions/workflows/test-coverage.yml/badge.svg)](https://github.com/jeksterslab/bootStateSpace/actions/workflows/test-coverage.yml)
@@ -54,18 +54,114 @@ You can install the development version of `bootStateSpace` from
 [GitHub](https://github.com/jeksterslab/bootStateSpace) with:
 
 ```r
-if (!require("remotes")) install.packages("remotes")
-remotes::install_github("jeksterslab/bootStateSpace")
+if (!require("pak")) install.packages("pak")
+pak::pkg_install("jeksterslab/bootStateSpace")
 ```
 
-## More Information
+## Example
+
+In this example,
+data are simulated from a first-order vector autoregressive model
+with two variables
+for five individuals measured at fifty time points,
+as in the example of `simStateSpace::SimSSMVARFixed()`,
+and the sampling distribution of the estimates
+is generated with the parametric bootstrap
+using the `PBSSMVARFixed()` function.
+Each bootstrap sample is simulated from the model
+and fitted with `dynr`.
+
+```{r}
+#| message = FALSE
+library(package = "bootStateSpace")
+```
+
+### Set the model parameters.
+
+```{r}
+alpha <- c(0, 0)
+beta <- matrix(
+  data = c(
+    0.5, 0.2,
+    0.0, 0.4
+  ),
+  nrow = 2
+)
+psi <- diag(x = 0.1, nrow = 2)
+```
+
+The initial condition is set to the steady-state mean vector and covariance matrix
+of the process.
+
+```{r}
+mu0 <- simStateSpace::SSMMeanEta(beta = beta, alpha = alpha)
+sigma0 <- simStateSpace::SSMCovEta(beta = beta, psi = psi)
+```
+
+### Generate the bootstrap samples.
+
+```{r}
+#| message = FALSE,
+#| warning = FALSE
+pb <- PBSSMVARFixed(
+  R = 10L, # use at least 1000 in actual research
+  path = tempdir(),
+  prefix = "var",
+  n = 5,
+  time = 50,
+  mu0 = mu0,
+  sigma0_l = t(x = chol(x = sigma0)),
+  alpha = alpha,
+  beta = beta,
+  psi_l = t(x = chol(x = psi)),
+  type = 0,
+  ncores = 1, # consider using multiple cores
+  seed = 42
+)
+```
+
+### Confidence intervals.
+
+Percentile confidence intervals:
+
+```{r}
+summary(object = pb)
+```
+
+Bias-corrected confidence intervals:
+
+```{r}
+summary(object = pb, type = "bc")
+```
+
+## Other Features
+
+The package provides the following functions,
+grouped as in the
+[reference index](https://jeksterslab.github.io/bootStateSpace/reference/index.html).
+
+| Function | Purpose |
+|---|---|
+| `PBSSMFixed()` | Parametric bootstrap for the state space model |
+| `PBSSMVARFixed()` | Parametric bootstrap for the vector autoregressive model |
+| `PBSSMLinSDEFixed()` | Parametric bootstrap for the linear stochastic differential equation model |
+| `PBSSMOUFixed()` | Parametric bootstrap for the Ornstein-Uhlenbeck model |
+| `extract()` | Bootstrap draws of a parameter matrix |
+
+The `print()`, `summary()`, `confint()`, `vcov()`, and `coef()` methods
+are available for the bootstrap results.
+
+## Documentation
 
 See
-[GitHub Pages](https://jeksterslab.github.io/bootStateSpace)
-for package documentation.
+[GitHub Pages](https://jeksterslab.github.io/bootStateSpace/index.html)
+for package documentation,
+including examples for the state space,
+vector autoregressive,
+and Ornstein-Uhlenbeck models.
 
 ## Citation
 
-To cite `bootStateSpace` in publications, please cite @Pesigan-Russell-Chow-2025o.
+To cite `bootStateSpace` in publications, please cite @Pesigan-Russell-Chow-2025a.
 
 ## References

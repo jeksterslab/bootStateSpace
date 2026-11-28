@@ -2,7 +2,7 @@
                         path,
                         prefix) {
   .CoefFitDynr(
-    readRDS(
+    x = readRDS(
       file = file.path(
         path,
         paste0(

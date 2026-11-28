@@ -48,7 +48,7 @@
                   maxtime) {
     temp <- tempdir()
     on.exit(
-      unlink(temp)
+      expr = unlink(x = temp)
     )
     fn_data <- file.path(
       path,
@@ -96,7 +96,7 @@
     dynr_model@options$maxtime <- maxtime
     if (verbose) {
       fit <- dynr::dynr.cook(
-        dynr_model,
+        dynrModel = dynr_model,
         optimization_flag = optimization_flag,
         hessian_flag = hessian_flag,
         verbose = verbose,
@@ -107,7 +107,7 @@
     } else {
       utils::capture.output(
         fit <- dynr::dynr.cook(
-          dynr_model,
+          dynrModel = dynr_model,
           optimization_flag = optimization_flag,
           hessian_flag = hessian_flag,
           verbose = verbose,
@@ -124,7 +124,7 @@
     invisible()
   }
   tryCatch(
-    {
+    expr = {
       if (file.exists(fn)) {
         readRDS(
           file = fn

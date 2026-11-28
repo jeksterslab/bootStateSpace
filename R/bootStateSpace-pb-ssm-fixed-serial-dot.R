@@ -31,8 +31,8 @@
                               maxeval,
                               maxtime,
                               seed) {
-  if (!is.null(seed)) {
-    set.seed(seed)
+  if (!is.null(x = seed)) {
+    set.seed(seed = seed)
   }
   prep <- .PBSSMFixedPrepDynr(
     mu0 = mu0,
@@ -52,7 +52,7 @@
     )
   }
   lapply(
-    X = seq_len(R),
+    X = seq_len(length.out = R),
     FUN = .PBSSMFixedData,
     path = path,
     prefix = prefix,
@@ -78,7 +78,7 @@
     )
   }
   lapply(
-    X = seq_len(R),
+    X = seq_len(length.out = R),
     FUN = .PBFitDynr,
     path = path,
     prefix = prefix,
@@ -100,7 +100,7 @@
     maxtime = maxtime
   )
   thetahatstar <- lapply(
-    X = seq_len(R),
+    X = seq_len(length.out = R),
     FUN = .PBCoefDynr,
     path = path,
     prefix = prefix

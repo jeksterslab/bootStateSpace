@@ -1,11 +1,11 @@
 .LambdaLabel <- function(lambda) {
-  p <- dim(lambda)[2]
-  k <- dim(lambda)[1]
+  p <- dim(x = lambda)[2]
+  k <- dim(x = lambda)[1]
   .GenerateLabels <- function(k,
                               p) {
     outer(
-      X = seq_len(k),
-      Y = seq_len(p),
+      X = seq_len(length.out = k),
+      Y = seq_len(length.out = p),
       FUN = Vectorize(
         FUN = function(i, j) {
           paste0("lambda_", i, j)
@@ -25,8 +25,8 @@
   .SetAnchors <- function(labels,
                           lambda,
                           p) {
-    for (j in seq_len(p)) {
-      candidate_rows <- which(lambda[, j] == 1)
+    for (j in seq_len(length.out = p)) {
+      candidate_rows <- which(x = lambda[, j] == 1)
       for (i in candidate_rows) {
         if (all(lambda[i, -j] == 0)) {
           labels[i, j] <- "fixed"

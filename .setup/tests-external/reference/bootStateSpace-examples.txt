@@ -1,0 +1,175 @@
+## ---- PBSSMFixed
+n <- 5
+time <- 50
+delta_t <- 1
+p <- 3
+mu0 <- rep(x = 0, times = p)
+sigma0 <- 0.001 * diag(p)
+sigma0_l <- t(chol(sigma0))
+alpha <- rep(x = 0, times = p)
+beta <- 0.50 * diag(p)
+psi <- 0.001 * diag(p)
+psi_l <- t(chol(psi))
+k <- 3
+nu <- rep(x = 0, times = k)
+lambda <- diag(k)
+theta <- 0.001 * diag(k)
+theta_l <- t(chol(theta))
+path <- tempfile()
+dir.create(path)
+pb <- PBSSMFixed(
+  R = 10L,
+  path = path,
+  prefix = "ssm",
+  n = n,
+  time = time,
+  delta_t = delta_t,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  alpha = alpha,
+  beta = beta,
+  psi_l = psi_l,
+  nu = nu,
+  lambda = lambda,
+  theta_l = theta_l,
+  type = 0,
+  ncores = 1,
+  seed = 42
+)
+print(pb)
+summary(pb)
+confint(pb)
+vcov(pb)
+coef(pb)
+print(pb, type = "bc")
+summary(pb, type = "bc")
+confint(pb, type = "bc")
+## ---- PBSSMVARFixed
+n <- 5
+time <- 50
+p <- 3
+mu0 <- rep(x = 0, times = p)
+sigma0 <- 0.001 * diag(p)
+sigma0_l <- t(chol(sigma0))
+alpha <- rep(x = 0, times = p)
+beta <- 0.50 * diag(p)
+psi <- 0.001 * diag(p)
+psi_l <- t(chol(psi))
+path <- tempfile()
+dir.create(path)
+pb <- PBSSMVARFixed(
+  R = 10L,
+  path = path,
+  prefix = "var",
+  n = n,
+  time = time,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  alpha = alpha,
+  beta = beta,
+  psi_l = psi_l,
+  type = 0,
+  ncores = 1,
+  seed = 42
+)
+print(pb)
+summary(pb)
+confint(pb)
+vcov(pb)
+coef(pb)
+print(pb, type = "bc")
+summary(pb, type = "bc")
+confint(pb, type = "bc")
+## ---- PBSSMOUFixed
+n <- 5
+time <- 50
+delta_t <- 0.10
+p <- 2
+mu0 <- c(-3.0, 1.5)
+sigma0 <- 0.001 * diag(p)
+sigma0_l <- t(chol(sigma0))
+mu <- c(5.76, 5.18)
+phi <- matrix(data = c(-0.10, 0.05, 0.05, -0.10), nrow = p)
+sigma <- matrix(data = c(2.79, 0.06, 0.06, 3.27), nrow = p)
+sigma_l <- t(chol(sigma))
+k <- 2
+nu <- rep(x = 0, times = k)
+lambda <- diag(k)
+theta <- 0.001 * diag(k)
+theta_l <- t(chol(theta))
+path <- tempfile()
+dir.create(path)
+pb <- PBSSMOUFixed(
+  R = 10L,
+  path = path,
+  prefix = "ou",
+  n = n,
+  time = time,
+  delta_t = delta_t,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  mu = mu,
+  phi = phi,
+  sigma_l = sigma_l,
+  nu = nu,
+  lambda = lambda,
+  theta_l = theta_l,
+  type = 0,
+  ncores = 1,
+  seed = 42
+)
+print(pb)
+summary(pb)
+confint(pb)
+vcov(pb)
+coef(pb)
+print(pb, type = "bc")
+summary(pb, type = "bc")
+confint(pb, type = "bc")
+## ---- PBSSMLinSDEFixed
+n <- 5
+time <- 50
+delta_t <- 0.10
+p <- 2
+mu0 <- c(-3.0, 1.5)
+sigma0 <- 0.001 * diag(p)
+sigma0_l <- t(chol(sigma0))
+iota <- c(0.317, 0.230)
+phi <- matrix(data = c(-0.10, 0.05, 0.05, -0.10), nrow = p)
+sigma <- matrix(data = c(2.79, 0.06, 0.06, 3.27), nrow = p)
+sigma_l <- t(chol(sigma))
+k <- 2
+nu <- rep(x = 0, times = k)
+lambda <- diag(k)
+theta <- 0.001 * diag(k)
+theta_l <- t(chol(theta))
+path <- tempfile()
+dir.create(path)
+pb <- PBSSMLinSDEFixed(
+  R = 10L,
+  path = path,
+  prefix = "lse",
+  n = n,
+  time = time,
+  delta_t = delta_t,
+  mu0 = mu0,
+  sigma0_l = sigma0_l,
+  iota = iota,
+  phi = phi,
+  sigma_l = sigma_l,
+  nu = nu,
+  lambda = lambda,
+  theta_l = theta_l,
+  type = 0,
+  ncores = 1,
+  seed = 42
+)
+print(pb)
+summary(pb)
+confint(pb)
+vcov(pb)
+coef(pb)
+print(pb, type = "bc")
+summary(pb, type = "bc")
+confint(pb, type = "bc")
+extract(pb)

@@ -61,7 +61,12 @@
 #'   for parameter optimization.
 #'   See [dynr::dynr.model()] for more details.
 #' @param maxeval Stopping criteria option
-#'   for parameter optimization.
+#'   for parameter optimization:
+#'   the maximum number of evaluations of the objective function
+#'   in each bootstrap fit.
+#'   The default `10000L` caps a fit that does not converge
+#'   (see the section Optimizer cap);
+#'   `-1` removes the cap.
 #'   See [dynr::dynr.model()] for more details.
 #' @param maxtime Stopping criteria option
 #'   for parameter optimization.
@@ -75,6 +80,74 @@
 #'   17(2), 303–332.
 #'   \doi{10.1080/10705511003661553}
 #'
+#' @section Parametric bootstrap:
+#'   Let \eqn{\boldsymbol{\hat{\theta}}} be the vector of parameter estimates
+#'   supplied as arguments (for example, `beta`, `psi_l`, and `theta_l`),
+#'   returned as `est`.
+#'   For each replication \eqn{b = 1, \dots, R},
+#'   a data set with `n` individuals and `time` measurement occasions
+#'   is simulated from the model
+#'   with \eqn{\boldsymbol{\theta} = \boldsymbol{\hat{\theta}}}
+#'   (see Details),
+#'   and the model is fitted to it with [dynr::dynr.cook()],
+#'   which gives the draw \eqn{\boldsymbol{\hat{\theta}}^{\ast}_{b}}
+#'   (an element of `thetahatstar`).
+#'   The sampling variance-covariance matrix (`vcov`) is
+#'   \deqn{
+#'     \frac{1}{R - 1}
+#'     \sum_{b = 1}^{R}
+#'     \left(
+#'       \boldsymbol{\hat{\theta}}^{\ast}_{b}
+#'       - \boldsymbol{\bar{\theta}}^{\ast}
+#'     \right)
+#'     \left(
+#'       \boldsymbol{\hat{\theta}}^{\ast}_{b}
+#'       - \boldsymbol{\bar{\theta}}^{\ast}
+#'     \right)^{\prime} ,
+#'   }
+#'   where \eqn{\boldsymbol{\bar{\theta}}^{\ast}} is the mean of the draws.
+#'   For a parameter \eqn{\theta} and a significance level \eqn{\alpha},
+#'   the percentile interval (`type = "pc"`)
+#'   has the \eqn{\alpha / 2} and \eqn{1 - \alpha / 2} quantiles
+#'   of the draws as limits.
+#'   The bias-corrected interval (`type = "bc"`)
+#'   uses the quantiles at the probabilities
+#'   \deqn{
+#'     \Phi \left( 2 z_0 \pm z_{1 - \alpha / 2} \right),
+#'     \quad
+#'     z_0 =
+#'     \Phi^{-1}
+#'     \left(
+#'       \frac{
+#'         \# \left\{ \hat{\theta}^{\ast}_{b} < \hat{\theta} \right\}
+#'       }{R}
+#'     \right) ,
+#'   }
+#'   where \eqn{\Phi} is the standard normal distribution function
+#'   and \eqn{z_{1 - \alpha / 2}} its \eqn{1 - \alpha / 2} quantile.
+#'   The quantiles are of type 7, as in [stats::quantile()].
+#'
+#' @section Optimizer cap:
+#'   Each bootstrap replication is fitted with [dynr::dynr.cook()].
+#'   On some data sets the optimizer keeps evaluating the likelihood
+#'   near the optimum without meeting the tolerance `xtol_rel`,
+#'   so a single replication could run for minutes or without bound.
+#'   By default, `maxeval = 10000L` stops such a fit after
+#'   10,000 evaluations of the objective function;
+#'   typical fits converge with far fewer evaluations,
+#'   so the cap does not change their estimates.
+#'   A capped fit keeps the best estimates found so far,
+#'   and its draw enters `thetahatstar` like any other draw.
+#'   The element `exitflag` of the returned object holds
+#'   the optimizer's exit code for each replication:
+#'   1 to 4 when the fit converged,
+#'   5 when `maxeval` was reached,
+#'   6 when `maxtime` was reached,
+#'   and a negative value when the optimizer failed.
+#'   [print()] and [summary()] report the number of fits
+#'   that did not converge.
+#'   Set `maxeval = -1` to remove the cap.
+#'
 #' @return Returns an object
 #'   of class `bootstatespace` which is a list with the following elements:
 #'   \describe{
@@ -82,6 +155,8 @@
 #'     \item{args}{Function arguments.}
 #'     \item{thetahatstar}{Sampling distribution of
 #'       \eqn{\boldsymbol{\hat{\theta}}}.}
+#'     \item{exitflag}{Exit code of the optimizer for each replication
+#'       (see Optimizer cap).}
 #'     \item{vcov}{Sampling variance-covariance matrix of
 #'       \eqn{\boldsymbol{\hat{\theta}}}.}
 #'     \item{est}{Vector of estimated
@@ -92,7 +167,7 @@
 #'
 #' @examples
 #' \dontrun{
-#' # prepare parameters
+#' # Prepare parameters --------------------------------------------------------
 #' set.seed(42)
 #' ## number of individuals
 #' n <- 5
@@ -115,6 +190,7 @@
 #' theta <- 0.001 * diag(k)
 #' theta_l <- t(chol(theta))
 #'
+#' # Parametric bootstrap ------------------------------------------------------
 #' path <- tempdir()
 #'
 #' pb <- PBSSMFixed(
@@ -136,6 +212,8 @@
 #'   ncores = 1, # consider using multiple cores
 #'   seed = 42
 #' )
+#'
+#' # Methods -------------------------------------------------------------------
 #' print(pb)
 #' summary(pb)
 #' confint(pb)
@@ -171,12 +249,12 @@ PBSSMFixed <- function(R,
                        stopval = -9999,
                        ftol_rel = -1,
                        ftol_abs = -1,
-                       maxeval = as.integer(-1),
+                       maxeval = 10000L,
                        maxtime = -1,
                        ncores = NULL,
                        seed = NULL,
                        clean = TRUE) {
-  R <- as.integer(R)
+  R <- as.integer(x = R)
   stopifnot(R > 0)
   if (!type == 0) {
     stop(
@@ -227,8 +305,8 @@ PBSSMFixed <- function(R,
     clean = clean
   )
   par <- FALSE
-  if (!is.null(ncores)) {
-    ncores <- as.integer(ncores)
+  if (!is.null(x = ncores)) {
+    ncores <- as.integer(x = ncores)
     if (ncores > 1) {
       par <- TRUE
     }
@@ -354,27 +432,35 @@ PBSSMFixed <- function(R,
       seed = seed
     )
   }
+  exitflag <- vapply(
+    X = seq_along(along.with = output$thetahatstar),
+    FUN = .PBExitDynr,
+    FUN.VALUE = numeric(length = 1),
+    path = path,
+    prefix = prefix
+  )
   out <- list(
     call = match.call(),
     args = args,
     thetahatstar = output$thetahatstar,
+    exitflag = exitflag,
     vcov = stats::var(
-      do.call(
+      x = do.call(
         what = "rbind",
         args = output$thetahatstar
       )
     ),
-    est = output$prep$est[names(output$thetahatstar[[1]])],
+    est = output$prep$est[names(x = output$thetahatstar[[1]])],
     fun = "PBSSMFixed",
     method = "parametric"
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "bootstatespace",
-    class(out)
+    class(x = out)
   )
   if (clean) {
     unlink(
-      file.path(
+      x = file.path(
         path,
         paste0(
           prefix,

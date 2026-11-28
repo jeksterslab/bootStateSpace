@@ -1,6 +1,6 @@
 .LabelSym <- function(p,
                       label) {
-  chars <- seq_len(p)
+  chars <- seq_len(length.out = p)
   outer(
     X = chars,
     Y = chars,

@@ -1,6 +1,6 @@
 .Vec2Mat <- function(x) {
   prefix <- unique(
-    gsub("_\\d+_\\d+$", "", names(x))
+    x = gsub(pattern = "_\\d+_\\d+$", replacement = "", x = names(x = x))
   )
   output <- lapply(
     X = prefix,
@@ -30,6 +30,6 @@
       out
     }
   )
-  names(output) <- prefix
+  names(x = output) <- prefix
   output
 }

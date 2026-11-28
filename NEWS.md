@@ -1,5 +1,15 @@
 # bootStateSpace 1.0.3.9000
 
+## Development
+
+- The percentile and bias-corrected confidence intervals use nBootstrap's sample quantiles in C++ (the arithmetic of `stats::quantile(type = 7)`); the package now imports Rcpp and links to Rcpp and RcppArmadillo.
+- Fixed `PBSSMFixed()`, `PBSSMVARFixed()`, `PBSSMOUFixed()`, and `PBSSMLinSDEFixed()` failing with the error `argument "fun" is missing` when `ncores > 1` on Windows (the socket cluster passed `FUN` to `parallel::parLapply()`; present since the first release, 1.0.1).
+- `PBSSMFixed()`, `PBSSMVARFixed()`, `PBSSMOUFixed()`, and `PBSSMLinSDEFixed()`: `maxeval` defaults to `10000L` (was `-1`, no limit), so a bootstrap fit that does not converge stops after 10,000 evaluations instead of running without bound; converging fits are unchanged (help section "Optimizer cap").
+- `PBSSMFixed()`, `PBSSMVARFixed()`, `PBSSMOUFixed()`, and `PBSSMLinSDEFixed()` return `exitflag`, the optimizer's exit code for each bootstrap fit; `print()` and `summary()` report the number of fits that did not converge (for example, fits stopped by `maxeval`). The draws and the intervals are unchanged.
+- Requires simStateSpace (>= 1.2.17); the copy of its long-format helper is refreshed (same output, faster for large data).
+- Documentation: the README and the landing vignette have an Example (`PBSSMVARFixed()`) and an Other Features table; the help pages of the bootstrap functions describe the parametric bootstrap, the sampling variance-covariance matrix, and the percentile and bias-corrected intervals; sectioned examples; the method pages cite the package paper.
+- Tests: one test file per exported function, with the socket and fork paths on two cores; a results check of all exported functions and methods on fixed seeds (`.setup/tests-external/`).
+
 ## Patch
 
 * Minor edits to methods.

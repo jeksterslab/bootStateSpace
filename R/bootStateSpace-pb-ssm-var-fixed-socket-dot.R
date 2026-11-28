@@ -39,23 +39,28 @@
     mu0_fixed = mu0_fixed,
     sigma0_fixed = sigma0_fixed
   )
-  cl <- parallel::makeCluster(ncores)
+  cl <- parallel::makeCluster(spec = ncores)
   on.exit(
-    parallel::stopCluster(cl = cl)
+    expr = parallel::stopCluster(cl = cl)
   )
-  if (!is.null(seed)) {
+  if (!is.null(x = seed)) {
     parallel::clusterSetRNGStream(
       cl = cl,
       iseed = seed
     )
   }
+  # the socket workers attach the packages
   parallel::clusterEvalQ(
     cl = cl,
-    expr = library(simStateSpace)
+    expr = library( # nolint: undesirable_function_linter. Reason: workers.
+      package = simStateSpace
+    )
   )
   parallel::clusterEvalQ(
     cl = cl,
-    expr = library(dynr)
+    expr = library( # nolint: undesirable_function_linter. Reason: workers.
+      package = dynr
+    )
   )
   if (interactive()) {
     message(
@@ -64,7 +69,7 @@
   }
   parallel::parLapply(
     cl = cl,
-    X = seq_len(R),
+    X = seq_len(length.out = R),
     fun = .PBSSMVARFixedData,
     path = path,
     prefix = prefix,
@@ -86,7 +91,7 @@
   }
   parallel::parLapply(
     cl = cl,
-    X = seq_len(R),
+    X = seq_len(length.out = R),
     fun = .PBFitDynr,
     path = path,
     prefix = prefix,
@@ -109,8 +114,8 @@
   )
   thetahatstar <- parallel::parLapply(
     cl = cl,
-    X = seq_len(R),
-    FUN = .PBCoefDynr,
+    X = seq_len(length.out = R),
+    fun = .PBCoefDynr,
     path = path,
     prefix = prefix
   )
