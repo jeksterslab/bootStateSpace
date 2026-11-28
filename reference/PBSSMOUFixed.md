@@ -284,15 +284,15 @@ following elements:
 
 ### Type 0
 
-The measurement model is given by \$\$ \mathbf{y}\_{i, t} =
+The measurement model is given by \$\$ \boldsymbol{y}\_{i, t} =
 \boldsymbol{\nu} + \boldsymbol{\Lambda} \boldsymbol{\eta}\_{i, t} +
 \boldsymbol{\varepsilon}\_{i, t}, \quad \mathrm{with} \quad
-\boldsymbol{\varepsilon}\_{i, t} \sim \mathcal{N} \left( \mathbf{0},
-\boldsymbol{\Theta} \right) \$\$ where \\(\mathbf{y}\_{i, t}\\),
+\boldsymbol{\varepsilon}\_{i, t} \sim \mathcal{N} \left( \boldsymbol{0},
+\boldsymbol{\Theta} \right) \$\$ where \\(\boldsymbol{y}\_{i, t}\\),
 \\(\boldsymbol{\eta}\_{i, t}\\), and \\(\boldsymbol{\varepsilon}\_{i,
 t}\\) are random variables and \\(\boldsymbol{\nu}\\),
 \\(\boldsymbol{\Lambda}\\), and \\(\boldsymbol{\Theta}\\) are model
-parameters. \\(\mathbf{y}\_{i, t}\\) represents a vector of observed
+parameters. \\(\boldsymbol{y}\_{i, t}\\) represents a vector of observed
 random variables, \\(\boldsymbol{\eta}\_{i, t}\\) a vector of latent
 random variables, and \\(\boldsymbol{\varepsilon}\_{i, t}\\) a vector of
 random measurement errors, at time \\(t\\) and individual \\(i\\).
@@ -303,55 +303,56 @@ random measurement errors, at time \\(t\\) and individual \\(i\\).
 
 An alternative representation of the measurement error is given by \$\$
 \boldsymbol{\varepsilon}\_{i, t} = \boldsymbol{\Theta}^{\frac{1}{2}}
-\mathbf{z}\_{i, t}, \quad \mathrm{with} \quad \mathbf{z}\_{i, t} \sim
-\mathcal{N} \left( \mathbf{0}, \mathbf{I} \right) \$\$ where
-\\(\mathbf{z}\_{i, t}\\) is a vector of independent standard normal
-random variables and \\( \left( \boldsymbol{\Theta}^{\frac{1}{2}}
+\boldsymbol{z}\_{i, t}, \quad \mathrm{with} \quad \boldsymbol{z}\_{i, t}
+\sim \mathcal{N} \left( \boldsymbol{0}, \boldsymbol{I} \right) \$\$
+where \\(\boldsymbol{z}\_{i, t}\\) is a vector of independent standard
+normal random variables and \\( \left( \boldsymbol{\Theta}^{\frac{1}{2}}
 \right) \left( \boldsymbol{\Theta}^{\frac{1}{2}} \right)^{\prime} =
 \boldsymbol{\Theta} . \\)
 
 The dynamic structure is given by \$\$ \mathrm{d} \boldsymbol{\eta}\_{i,
 t} = \boldsymbol{\Phi} \left( \boldsymbol{\eta}\_{i, t} -
 \boldsymbol{\mu} \right) \mathrm{d}t + \boldsymbol{\Sigma}^{\frac{1}{2}}
-\mathrm{d} \mathbf{W}\_{i, t} \$\$ where \\(\boldsymbol{\mu}\\) is the
-long-term mean or equilibrium level, \\(\boldsymbol{\Phi}\\) is the rate
-of mean reversion, determining how quickly the variable returns to its
-mean, \\(\boldsymbol{\Sigma}\\) is the matrix of volatility or
+\mathrm{d} \boldsymbol{W}\_{i, t} \$\$ where \\(\boldsymbol{\mu}\\) is
+the long-term mean or equilibrium level, \\(\boldsymbol{\Phi}\\) is the
+rate of mean reversion, determining how quickly the variable returns to
+its mean, \\(\boldsymbol{\Sigma}\\) is the matrix of volatility or
 randomness in the process, and \\(\mathrm{d}\boldsymbol{W}\\) is a
 Wiener process or Brownian motion, which represents random fluctuations.
 
 ### Type 1
 
-The measurement model is given by \$\$ \mathbf{y}\_{i, t} =
+The measurement model is given by \$\$ \boldsymbol{y}\_{i, t} =
 \boldsymbol{\nu} + \boldsymbol{\Lambda} \boldsymbol{\eta}\_{i, t} +
 \boldsymbol{\varepsilon}\_{i, t}, \quad \mathrm{with} \quad
-\boldsymbol{\varepsilon}\_{i, t} \sim \mathcal{N} \left( \mathbf{0},
+\boldsymbol{\varepsilon}\_{i, t} \sim \mathcal{N} \left( \boldsymbol{0},
 \boldsymbol{\Theta} \right) . \$\$
 
 The dynamic structure is given by \$\$ \mathrm{d} \boldsymbol{\eta}\_{i,
 t} = \boldsymbol{\Phi} \left( \boldsymbol{\eta}\_{i, t} -
 \boldsymbol{\mu} \right) \mathrm{d}t + \boldsymbol{\Gamma}
-\mathbf{x}\_{i, t} + \boldsymbol{\Sigma}^{\frac{1}{2}} \mathrm{d}
-\mathbf{W}\_{i, t} \$\$ where \\(\mathbf{x}\_{i, t}\\) represents a
-vector of covariates at time \\(t\\) and individual \\(i\\), and
-\\(\boldsymbol{\Gamma}\\) the coefficient matrix linking the covariates
-to the latent variables.
+\boldsymbol{x}\_{i, t} + \boldsymbol{\Sigma}^{\frac{1}{2}} \mathrm{d}
+\boldsymbol{W}\_{i, t} \$\$ where \\(\boldsymbol{x}\_{i, t}\\)
+represents a vector of covariates at time \\(t\\) and individual
+\\(i\\), and \\(\boldsymbol{\Gamma}\\) the coefficient matrix linking
+the covariates to the latent variables.
 
 ### Type 2
 
-The measurement model is given by \$\$ \mathbf{y}\_{i, t} =
+The measurement model is given by \$\$ \boldsymbol{y}\_{i, t} =
 \boldsymbol{\nu} + \boldsymbol{\Lambda} \boldsymbol{\eta}\_{i, t} +
-\boldsymbol{\kappa} \mathbf{x}\_{i, t} + \boldsymbol{\varepsilon}\_{i,
-t}, \quad \mathrm{with} \quad \boldsymbol{\varepsilon}\_{i, t} \sim
-\mathcal{N} \left( \mathbf{0}, \boldsymbol{\Theta} \right) \$\$ where
-\\(\boldsymbol{\kappa}\\) represents the coefficient matrix linking the
-covariates to the observed variables.
+\boldsymbol{\kappa} \boldsymbol{x}\_{i, t} +
+\boldsymbol{\varepsilon}\_{i, t}, \quad \mathrm{with} \quad
+\boldsymbol{\varepsilon}\_{i, t} \sim \mathcal{N} \left( \boldsymbol{0},
+\boldsymbol{\Theta} \right) \$\$ where \\(\boldsymbol{\kappa}\\)
+represents the coefficient matrix linking the covariates to the observed
+variables.
 
 The dynamic structure is given by \$\$ \mathrm{d} \boldsymbol{\eta}\_{i,
 t} = \boldsymbol{\Phi} \left( \boldsymbol{\eta}\_{i, t} -
 \boldsymbol{\mu} \right) \mathrm{d}t + \boldsymbol{\Gamma}
-\mathbf{x}\_{i, t} + \boldsymbol{\Sigma}^{\frac{1}{2}} \mathrm{d}
-\mathbf{W}\_{i, t} . \$\$
+\boldsymbol{x}\_{i, t} + \boldsymbol{\Sigma}^{\frac{1}{2}} \mathrm{d}
+\boldsymbol{W}\_{i, t} . \$\$
 
 ### The OU model as a linear stochastic differential equation model
 
@@ -360,7 +361,7 @@ model in the form of
 
 \$\$ \mathrm{d} \boldsymbol{\eta}\_{i, t} = \left( \boldsymbol{\iota} +
 \boldsymbol{\Phi} \boldsymbol{\eta}\_{i, t} \right) \mathrm{d}t +
-\boldsymbol{\Sigma}^{\frac{1}{2}} \mathrm{d} \mathbf{W}\_{i, t} \$\$
+\boldsymbol{\Sigma}^{\frac{1}{2}} \mathrm{d} \boldsymbol{W}\_{i, t} \$\$
 where \\(\boldsymbol{\mu} = - \boldsymbol{\Phi}^{-1}
 \boldsymbol{\iota}\\) and, equivalently \\(\boldsymbol{\iota} = -
 \boldsymbol{\Phi} \boldsymbol{\mu}\\).

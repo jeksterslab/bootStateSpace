@@ -281,15 +281,15 @@ following elements:
 
 ### Type 0
 
-The measurement model is given by \$\$ \mathbf{y}\_{i, t} =
+The measurement model is given by \$\$ \boldsymbol{y}\_{i, t} =
 \boldsymbol{\nu} + \boldsymbol{\Lambda} \boldsymbol{\eta}\_{i, t} +
 \boldsymbol{\varepsilon}\_{i, t}, \quad \mathrm{with} \quad
-\boldsymbol{\varepsilon}\_{i, t} \sim \mathcal{N} \left( \mathbf{0},
-\boldsymbol{\Theta} \right) \$\$ where \\(\mathbf{y}\_{i, t}\\),
+\boldsymbol{\varepsilon}\_{i, t} \sim \mathcal{N} \left( \boldsymbol{0},
+\boldsymbol{\Theta} \right) \$\$ where \\(\boldsymbol{y}\_{i, t}\\),
 \\(\boldsymbol{\eta}\_{i, t}\\), and \\(\boldsymbol{\varepsilon}\_{i,
 t}\\) are random variables and \\(\boldsymbol{\nu}\\),
 \\(\boldsymbol{\Lambda}\\), and \\(\boldsymbol{\Theta}\\) are model
-parameters. \\(\mathbf{y}\_{i, t}\\) represents a vector of observed
+parameters. \\(\boldsymbol{y}\_{i, t}\\) represents a vector of observed
 random variables, \\(\boldsymbol{\eta}\_{i, t}\\) a vector of latent
 random variables, and \\(\boldsymbol{\varepsilon}\_{i, t}\\) a vector of
 random measurement errors, at time \\(t\\) and individual \\(i\\).
@@ -300,17 +300,17 @@ random measurement errors, at time \\(t\\) and individual \\(i\\).
 
 An alternative representation of the measurement error is given by \$\$
 \boldsymbol{\varepsilon}\_{i, t} = \boldsymbol{\Theta}^{\frac{1}{2}}
-\mathbf{z}\_{i, t}, \quad \mathrm{with} \quad \mathbf{z}\_{i, t} \sim
-\mathcal{N} \left( \mathbf{0}, \mathbf{I} \right) \$\$ where
-\\(\mathbf{z}\_{i, t}\\) is a vector of independent standard normal
-random variables and \\( \left( \boldsymbol{\Theta}^{\frac{1}{2}}
+\boldsymbol{z}\_{i, t}, \quad \mathrm{with} \quad \boldsymbol{z}\_{i, t}
+\sim \mathcal{N} \left( \boldsymbol{0}, \boldsymbol{I} \right) \$\$
+where \\(\boldsymbol{z}\_{i, t}\\) is a vector of independent standard
+normal random variables and \\( \left( \boldsymbol{\Theta}^{\frac{1}{2}}
 \right) \left( \boldsymbol{\Theta}^{\frac{1}{2}} \right)^{\prime} =
 \boldsymbol{\Theta} . \\)
 
 The dynamic structure is given by \$\$ \boldsymbol{\eta}\_{i, t} =
 \boldsymbol{\alpha} + \boldsymbol{\beta} \boldsymbol{\eta}\_{i, t - 1} +
 \boldsymbol{\zeta}\_{i, t}, \quad \mathrm{with} \quad
-\boldsymbol{\zeta}\_{i, t} \sim \mathcal{N} \left( \mathbf{0},
+\boldsymbol{\zeta}\_{i, t} \sim \mathcal{N} \left( \boldsymbol{0},
 \boldsymbol{\Psi} \right) \$\$ where \\(\boldsymbol{\eta}\_{i, t}\\),
 \\(\boldsymbol{\eta}\_{i, t - 1}\\), and \\(\boldsymbol{\zeta}\_{i,
 t}\\) are random variables, and \\(\boldsymbol{\alpha}\\),
@@ -328,44 +328,45 @@ autoregression and cross regression coefficients, and
 
 An alternative representation of the dynamic noise is given by \$\$
 \boldsymbol{\zeta}\_{i, t} = \boldsymbol{\Psi}^{\frac{1}{2}}
-\mathbf{z}\_{i, t}, \quad \mathrm{with} \quad \mathbf{z}\_{i, t} \sim
-\mathcal{N} \left( \mathbf{0}, \mathbf{I} \right) \$\$ where \\( \left(
-\boldsymbol{\Psi}^{\frac{1}{2}} \right) \left(
+\boldsymbol{z}\_{i, t}, \quad \mathrm{with} \quad \boldsymbol{z}\_{i, t}
+\sim \mathcal{N} \left( \boldsymbol{0}, \boldsymbol{I} \right) \$\$
+where \\( \left( \boldsymbol{\Psi}^{\frac{1}{2}} \right) \left(
 \boldsymbol{\Psi}^{\frac{1}{2}} \right)^{\prime} = \boldsymbol{\Psi} .
 \\)
 
 ### Type 1
 
-The measurement model is given by \$\$ \mathbf{y}\_{i, t} =
+The measurement model is given by \$\$ \boldsymbol{y}\_{i, t} =
 \boldsymbol{\nu} + \boldsymbol{\Lambda} \boldsymbol{\eta}\_{i, t} +
 \boldsymbol{\varepsilon}\_{i, t}, \quad \mathrm{with} \quad
-\boldsymbol{\varepsilon}\_{i, t} \sim \mathcal{N} \left( \mathbf{0},
+\boldsymbol{\varepsilon}\_{i, t} \sim \mathcal{N} \left( \boldsymbol{0},
 \boldsymbol{\Theta} \right) . \$\$
 
 The dynamic structure is given by \$\$ \boldsymbol{\eta}\_{i, t} =
 \boldsymbol{\alpha} + \boldsymbol{\beta} \boldsymbol{\eta}\_{i, t - 1} +
-\boldsymbol{\Gamma} \mathbf{x}\_{i, t} + \boldsymbol{\zeta}\_{i, t},
+\boldsymbol{\Gamma} \boldsymbol{x}\_{i, t} + \boldsymbol{\zeta}\_{i, t},
 \quad \mathrm{with} \quad \boldsymbol{\zeta}\_{i, t} \sim \mathcal{N}
-\left( \mathbf{0}, \boldsymbol{\Psi} \right) \$\$ where
-\\(\mathbf{x}\_{i, t}\\) represents a vector of covariates at time
+\left( \boldsymbol{0}, \boldsymbol{\Psi} \right) \$\$ where
+\\(\boldsymbol{x}\_{i, t}\\) represents a vector of covariates at time
 \\(t\\) and individual \\(i\\), and \\(\boldsymbol{\Gamma}\\) the
 coefficient matrix linking the covariates to the latent variables.
 
 ### Type 2
 
-The measurement model is given by \$\$ \mathbf{y}\_{i, t} =
+The measurement model is given by \$\$ \boldsymbol{y}\_{i, t} =
 \boldsymbol{\nu} + \boldsymbol{\Lambda} \boldsymbol{\eta}\_{i, t} +
-\boldsymbol{\kappa} \mathbf{x}\_{i, t} + \boldsymbol{\varepsilon}\_{i,
-t}, \quad \mathrm{with} \quad \boldsymbol{\varepsilon}\_{i, t} \sim
-\mathcal{N} \left( \mathbf{0}, \boldsymbol{\Theta} \right) \$\$ where
-\\(\boldsymbol{\kappa}\\) represents the coefficient matrix linking the
-covariates to the observed variables.
+\boldsymbol{\kappa} \boldsymbol{x}\_{i, t} +
+\boldsymbol{\varepsilon}\_{i, t}, \quad \mathrm{with} \quad
+\boldsymbol{\varepsilon}\_{i, t} \sim \mathcal{N} \left( \boldsymbol{0},
+\boldsymbol{\Theta} \right) \$\$ where \\(\boldsymbol{\kappa}\\)
+represents the coefficient matrix linking the covariates to the observed
+variables.
 
 The dynamic structure is given by \$\$ \boldsymbol{\eta}\_{i, t} =
 \boldsymbol{\alpha} + \boldsymbol{\beta} \boldsymbol{\eta}\_{i, t - 1} +
-\boldsymbol{\Gamma} \mathbf{x}\_{i, t} + \boldsymbol{\zeta}\_{i, t},
+\boldsymbol{\Gamma} \boldsymbol{x}\_{i, t} + \boldsymbol{\zeta}\_{i, t},
 \quad \mathrm{with} \quad \boldsymbol{\zeta}\_{i, t} \sim \mathcal{N}
-\left( \mathbf{0}, \boldsymbol{\Psi} \right) . \$\$
+\left( \boldsymbol{0}, \boldsymbol{\Psi} \right) . \$\$
 
 ## Parametric bootstrap
 

@@ -250,17 +250,17 @@ following elements:
 
 ### Type 0
 
-The measurement model is given by \$\$ \mathbf{y}\_{i, t} =
-\boldsymbol{\eta}\_{i, t} \$\$ where \\(\mathbf{y}\_{i, t}\\) represents
-a vector of observed variables and \\(\boldsymbol{\eta}\_{i, t}\\) a
-vector of latent variables for individual \\(i\\) and time \\(t\\).
-Since the observed and latent variables are equal, we only generate data
-from the dynamic structure.
+The measurement model is given by \$\$ \boldsymbol{y}\_{i, t} =
+\boldsymbol{\eta}\_{i, t} \$\$ where \\(\boldsymbol{y}\_{i, t}\\)
+represents a vector of observed variables and \\(\boldsymbol{\eta}\_{i,
+t}\\) a vector of latent variables for individual \\(i\\) and time
+\\(t\\). Since the observed and latent variables are equal, we only
+generate data from the dynamic structure.
 
 The dynamic structure is given by \$\$ \boldsymbol{\eta}\_{i, t} =
 \boldsymbol{\alpha} + \boldsymbol{\beta} \boldsymbol{\eta}\_{i, t - 1} +
 \boldsymbol{\zeta}\_{i, t}, \quad \mathrm{with} \quad
-\boldsymbol{\zeta}\_{i, t} \sim \mathcal{N} \left( \mathbf{0},
+\boldsymbol{\zeta}\_{i, t} \sim \mathcal{N} \left( \boldsymbol{0},
 \boldsymbol{\Psi} \right) \$\$ where \\(\boldsymbol{\eta}\_{i, t}\\),
 \\(\boldsymbol{\eta}\_{i, t - 1}\\), and \\(\boldsymbol{\zeta}\_{i,
 t}\\) are random variables, and \\(\boldsymbol{\alpha}\\),
@@ -278,23 +278,23 @@ autoregression and cross regression coefficients, and
 
 An alternative representation of the dynamic noise is given by \$\$
 \boldsymbol{\zeta}\_{i, t} = \boldsymbol{\Psi}^{\frac{1}{2}}
-\mathbf{z}\_{i, t}, \quad \mathrm{with} \quad \mathbf{z}\_{i, t} \sim
-\mathcal{N} \left( \mathbf{0}, \mathbf{I} \right) \$\$ where \\( \left(
-\boldsymbol{\Psi}^{\frac{1}{2}} \right) \left(
+\boldsymbol{z}\_{i, t}, \quad \mathrm{with} \quad \boldsymbol{z}\_{i, t}
+\sim \mathcal{N} \left( \boldsymbol{0}, \boldsymbol{I} \right) \$\$
+where \\( \left( \boldsymbol{\Psi}^{\frac{1}{2}} \right) \left(
 \boldsymbol{\Psi}^{\frac{1}{2}} \right)^{\prime} = \boldsymbol{\Psi} .
 \\)
 
 ### Type 1
 
-The measurement model is given by \$\$ \mathbf{y}\_{i, t} =
+The measurement model is given by \$\$ \boldsymbol{y}\_{i, t} =
 \boldsymbol{\eta}\_{i, t} . \$\$
 
 The dynamic structure is given by \$\$ \boldsymbol{\eta}\_{i, t} =
 \boldsymbol{\alpha} + \boldsymbol{\beta} \boldsymbol{\eta}\_{i, t - 1} +
-\boldsymbol{\Gamma} \mathbf{x}\_{i, t} + \boldsymbol{\zeta}\_{i, t},
+\boldsymbol{\Gamma} \boldsymbol{x}\_{i, t} + \boldsymbol{\zeta}\_{i, t},
 \quad \mathrm{with} \quad \boldsymbol{\zeta}\_{i, t} \sim \mathcal{N}
-\left( \mathbf{0}, \boldsymbol{\Psi} \right) \$\$ where
-\\(\mathbf{x}\_{i, t}\\) represents a vector of covariates at time
+\left( \boldsymbol{0}, \boldsymbol{\Psi} \right) \$\$ where
+\\(\boldsymbol{x}\_{i, t}\\) represents a vector of covariates at time
 \\(t\\) and individual \\(i\\), and \\(\boldsymbol{\Gamma}\\) the
 coefficient matrix linking the covariates to the latent variables.
 

@@ -339,11 +339,11 @@ of class <code>bootstatespace</code> which is a list with the following elements
 
 <p>The measurement model is given by
 $$
-    \mathbf{y}_{i, t}
+    \boldsymbol{y}_{i, t}
     =
     \boldsymbol{\eta}_{i, t}
   $$
-where \(\mathbf{y}_{i, t}\)
+where \(\boldsymbol{y}_{i, t}\)
 represents a vector of observed variables
 and \(\boldsymbol{\eta}_{i, t}\)
 a vector of latent variables
@@ -368,7 +368,7 @@ $$
     \sim
     \mathcal{N}
     \left(
-    \mathbf{0},
+    \boldsymbol{0},
     \boldsymbol{\Psi}
     \right)
   $$
@@ -410,16 +410,16 @@ $$
     \boldsymbol{\zeta}_{i, t}
     =
     \boldsymbol{\Psi}^{\frac{1}{2}}
-    \mathbf{z}_{i, t},
+    \boldsymbol{z}_{i, t},
     \quad
     \mathrm{with}
     \quad
-    \mathbf{z}_{i, t}
+    \boldsymbol{z}_{i, t}
     \sim
     \mathcal{N}
     \left(
-    \mathbf{0},
-    \mathbf{I}
+    \boldsymbol{0},
+    \boldsymbol{I}
     \right)
   $$
 where
@@ -437,7 +437,7 @@ where
 
 <p>The measurement model is given by
 $$
-    \mathbf{y}_{i, t}
+    \boldsymbol{y}_{i, t}
     =
     \boldsymbol{\eta}_{i, t} .
   $$</p>
@@ -451,7 +451,7 @@ $$
     \boldsymbol{\eta}_{i, t - 1}
     +
     \boldsymbol{\Gamma}
-    \mathbf{x}_{i, t}
+    \boldsymbol{x}_{i, t}
     +
     \boldsymbol{\zeta}_{i, t},
     \quad
@@ -461,12 +461,12 @@ $$
     \sim
     \mathcal{N}
     \left(
-    \mathbf{0},
+    \boldsymbol{0},
     \boldsymbol{\Psi}
     \right)
   $$
 where
-\(\mathbf{x}_{i, t}\) represents a vector of covariates
+\(\boldsymbol{x}_{i, t}\) represents a vector of covariates
 at time \(t\) and individual \(i\),
 and \(\boldsymbol{\Gamma}\) the coefficient matrix
 linking the covariates to the latent variables.</p>
