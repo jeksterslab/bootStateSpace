@@ -1,5 +1,5 @@
-pandoc: 3.8.3
-pkgdown: 2.2.0
+pandoc: '3.14'
+pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   bootStateSpace: bootStateSpace.html
@@ -7,7 +7,7 @@ articles:
   pb-ssm: pb-ssm.html
   pb-var: pb-var.html
   session: session.html
-last_built: 2026-01-03T08:56Z
+last_built: 2026-11-28T06:30Z
 urls:
-  reference: https://github.com/jeksterslab/bootStateSpace/reference
-  article: https://github.com/jeksterslab/bootStateSpace/articles
+  reference: https://jeksterslab.github.io/bootStateSpace//reference
+  article: https://jeksterslab.github.io/bootStateSpace//articles

@@ -167,51 +167,47 @@ Let the dynamic process noise $`\boldsymbol{\Psi}`$ be given by
 
 ### R Function Arguments
 
-``` r
-
-n
-#> [1] 5
-time
-#> [1] 100
-mu0
-#> [1] 0 0 0
-sigma0
-#>      [,1] [,2] [,3]
-#> [1,]  1.0  0.2  0.2
-#> [2,]  0.2  1.0  0.2
-#> [3,]  0.2  0.2  1.0
-sigma0_l # sigma0_l <- t(chol(sigma0))
-#>      [,1]      [,2]      [,3]
-#> [1,]  1.0 0.0000000 0.0000000
-#> [2,]  0.2 0.9797959 0.0000000
-#> [3,]  0.2 0.1632993 0.9660918
-alpha
-#> [1] 0 0 0
-beta
-#>      [,1] [,2] [,3]
-#> [1,]  0.7  0.0  0.0
-#> [2,]  0.5  0.6  0.0
-#> [3,] -0.1  0.4  0.5
-psi
-#>      [,1] [,2] [,3]
-#> [1,]  0.1  0.0  0.0
-#> [2,]  0.0  0.1  0.0
-#> [3,]  0.0  0.0  0.1
-psi_l # psi_l <- t(chol(psi))
-#>           [,1]      [,2]      [,3]
-#> [1,] 0.3162278 0.0000000 0.0000000
-#> [2,] 0.0000000 0.3162278 0.0000000
-#> [3,] 0.0000000 0.0000000 0.3162278
-```
+\
+`n`\
+`#> [1] 5`\
+`time`\
+`#> [1] 100`\
+`mu0`\
+`#> [1] 0 0 0`\
+`sigma0`\
+`#>      [,1] [,2] [,3]`\
+`#> [1,]  1.0  0.2  0.2`\
+`#> [2,]  0.2  1.0  0.2`\
+`#> [3,]  0.2  0.2  1.0`\
+`sigma0_l`` ``# sigma0_l <- t(chol(sigma0))`\
+`#>      [,1]      [,2]      [,3]`\
+`#> [1,]  1.0 0.0000000 0.0000000`\
+`#> [2,]  0.2 0.9797959 0.0000000`\
+`#> [3,]  0.2 0.1632993 0.9660918`\
+`alpha`\
+`#> [1] 0 0 0`\
+`beta`\
+`#>      [,1] [,2] [,3]`\
+`#> [1,]  0.7  0.0  0.0`\
+`#> [2,]  0.5  0.6  0.0`\
+`#> [3,] -0.1  0.4  0.5`\
+`psi`\
+`#>      [,1] [,2] [,3]`\
+`#> [1,]  0.1  0.0  0.0`\
+`#> [2,]  0.0  0.1  0.0`\
+`#> [3,]  0.0  0.0  0.1`\
+`psi_l`` ``# psi_l <- t(chol(psi))`\
+`#>           [,1]      [,2]      [,3]`\
+`#> [1,] 0.3162278 0.0000000 0.0000000`\
+`#> [2,] 0.0000000 0.3162278 0.0000000`\
+`#> [3,] 0.0000000 0.0000000 0.3162278`
 
 ### Parametric Bootstrap
 
-``` r
-
-R <- 5L # use at least 1000 in actual research
-path <- getwd()
-prefix <- "var"
-```
+\
+`R`` ``<-`` ``5L`` ``# use at least 1000 in actual research`\
+`path`` ``<-`` `[`getwd`](https://rdrr.io/r/base/getwd.html)`(``)`\
+`prefix`` ``<-`` ``"var"`
 
 We use the `PBSSMVARFixed` function from the `bootStateSpace` package to
 perform parametric bootstraping using the parameters described above.
@@ -224,84 +220,82 @@ use all available CPU cores in the system.
 > ***NOTE:*** Fitting the VAR model multiple times is computationally
 > intensive.
 
-``` r
-
-library(bootStateSpace)
-pb <- PBSSMVARFixed(
-  R = R,
-  path = path,
-  prefix = prefix,
-  n = n,
-  time = time,
-  mu0 = mu0,
-  sigma0_l = sigma0_l,
-  alpha = alpha,
-  beta = beta,
-  psi_l = psi_l,
-  ncores = parallel::detectCores(),
-  seed = 42
-)
-summary(pb)
-#> Call:
-#> PBSSMVARFixed(R = R, path = path, prefix = prefix, n = n, time = time, 
-#>     mu0 = mu0, sigma0_l = sigma0_l, alpha = alpha, beta = beta, 
-#>     psi_l = psi_l, ncores = parallel::detectCores(), seed = 42)
-#> 
-#> Parametric bootstrap confidence intervals.
-#> type = "pc"
-#>             est     se R    2.5%   97.5%
-#> beta_1_1    0.7 0.0339 5  0.6551  0.7341
-#> beta_2_1    0.5 0.0696 5  0.4397  0.6139
-#> beta_3_1   -0.1 0.0138 5 -0.1302 -0.0972
-#> beta_1_2    0.0 0.0228 5 -0.0512  0.0049
-#> beta_2_2    0.6 0.0314 5  0.5503  0.6281
-#> beta_3_2    0.4 0.0314 5  0.3935  0.4727
-#> beta_1_3    0.0 0.0079 5  0.0042  0.0216
-#> beta_2_3    0.0 0.0255 5 -0.0394  0.0152
-#> beta_3_3    0.5 0.0455 5  0.4177  0.5302
-#> psi_1_1     0.1 0.0071 5  0.0876  0.1036
-#> psi_2_2     0.1 0.0050 5  0.0945  0.1071
-#> psi_3_3     0.1 0.0055 5  0.0907  0.1042
-#> mu0_1_1     0.0 0.4044 5 -0.2154  0.7369
-#> mu0_2_1     0.0 0.3852 5 -0.5774  0.2867
-#> mu0_3_1     0.0 0.5032 5 -0.3756  0.8423
-#> sigma0_1_1  1.0 0.8976 5  0.1233  2.1864
-#> sigma0_2_1  0.2 0.3017 5 -0.0461  0.6421
-#> sigma0_3_1  0.2 0.5036 5 -0.1206  1.1222
-#> sigma0_2_2  1.0 0.5553 5  0.3093  1.5738
-#> sigma0_3_2  0.2 0.4335 5  0.1063  0.9411
-#> sigma0_3_3  1.0 0.2949 5  0.5638  1.2361
-summary(pb, type = "bc")
-#> Call:
-#> PBSSMVARFixed(R = R, path = path, prefix = prefix, n = n, time = time, 
-#>     mu0 = mu0, sigma0_l = sigma0_l, alpha = alpha, beta = beta, 
-#>     psi_l = psi_l, ncores = parallel::detectCores(), seed = 42)
-#> 
-#> Parametric bootstrap confidence intervals.
-#> type = "bc"
-#>             est     se R    2.5%   97.5%
-#> beta_1_1    0.7 0.0339 5  0.6488  0.7186
-#> beta_2_1    0.5 0.0696 5  0.4358  0.5994
-#> beta_3_1   -0.1 0.0138 5 -0.1203 -0.0959
-#> beta_1_2    0.0 0.0228 5 -0.0254  0.0068
-#> beta_2_2    0.6 0.0314 5  0.5581  0.6295
-#> beta_3_2    0.4 0.0314 5  0.3910  0.4351
-#> beta_1_3    0.0 0.0079 5  0.0037  0.0037
-#> beta_2_3    0.0 0.0255 5 -0.0393  0.0164
-#> beta_3_3    0.5 0.0455 5  0.4748  0.5337
-#> psi_1_1     0.1 0.0071 5  0.0923  0.1040
-#> psi_2_2     0.1 0.0050 5  0.0954  0.1074
-#> psi_3_3     0.1 0.0055 5  0.0957  0.1047
-#> mu0_1_1     0.0 0.4044 5 -0.2311  0.5848
-#> mu0_2_1     0.0 0.3852 5 -0.5490  0.3028
-#> mu0_3_1     0.0 0.5032 5 -0.3354  0.8980
-#> sigma0_1_1  1.0 0.8976 5  0.3943  2.3235
-#> sigma0_2_1  0.2 0.3017 5 -0.0365  0.6736
-#> sigma0_3_1  0.2 0.5036 5 -0.1446  1.0188
-#> sigma0_2_2  1.0 0.5553 5  0.3237  1.6153
-#> sigma0_3_2  0.2 0.4335 5  0.1063  0.9353
-#> sigma0_3_3  1.0 0.2949 5  0.5891  1.2471
-```
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`bootStateSpace`](https://github.com/jeksterslab/bootStateSpace)`)`\
+`pb`` ``<-`` `[`PBSSMVARFixed`](https://jeksterslab.github.io/bootStateSpace/reference/PBSSMVARFixed.md)`(`\
+`  R ``=`` ``R``,`\
+`  path ``=`` ``path``,`\
+`  prefix ``=`` ``prefix``,`\
+`  n ``=`` ``n``,`\
+`  time ``=`` ``time``,`\
+`  mu0 ``=`` ``mu0``,`\
+`  sigma0_l ``=`` ``sigma0_l``,`\
+`  alpha ``=`` ``alpha``,`\
+`  beta ``=`` ``beta``,`\
+`  psi_l ``=`` ``psi_l``,`\
+`  ncores ``=`` ``parallel``::`[`detectCores`](https://rdrr.io/r/parallel/detectCores.html)`(``)``,`\
+`  seed ``=`` ``42`\
+`)`\
+[`summary`](https://rdrr.io/r/base/summary.html)`(``pb``)`\
+`#> Call:`\
+`#> PBSSMVARFixed(R = R, path = path, prefix = prefix, n = n, time = time, `\
+`#>     mu0 = mu0, sigma0_l = sigma0_l, alpha = alpha, beta = beta, `\
+`#>     psi_l = psi_l, ncores = parallel::detectCores(), seed = 42)`\
+`#> `\
+`#> Parametric bootstrap confidence intervals.`\
+`#> type = "pc"`\
+`#>             est     se R    2.5%   97.5%`\
+`#> beta_1_1    0.7 0.0240 5  0.6961  0.7487`\
+`#> beta_2_1    0.5 0.0285 5  0.4817  0.5438`\
+`#> beta_3_1   -0.1 0.0509 5 -0.1445 -0.0281`\
+`#> beta_1_2    0.0 0.0286 5 -0.0411  0.0230`\
+`#> beta_2_2    0.6 0.0139 5  0.5937  0.6261`\
+`#> beta_3_2    0.4 0.0419 5  0.3328  0.4381`\
+`#> beta_1_3    0.0 0.0472 5 -0.0467  0.0521`\
+`#> beta_2_3    0.0 0.0295 5 -0.0534  0.0195`\
+`#> beta_3_3    0.5 0.0251 5  0.4739  0.5335`\
+`#> psi_1_1     0.1 0.0079 5  0.0931  0.1118`\
+`#> psi_2_2     0.1 0.0072 5  0.0938  0.1110`\
+`#> psi_3_3     0.1 0.0013 5  0.0998  0.1028`\
+`#> mu0_1_1     0.0 0.4481 5 -0.6334  0.3412`\
+`#> mu0_2_1     0.0 0.6080 5 -0.9371  0.3365`\
+`#> mu0_3_1     0.0 0.5492 5 -0.5410  0.8388`\
+`#> sigma0_1_1  1.0 0.6835 5  0.2371  1.6941`\
+`#> sigma0_2_1  0.2 0.4341 5 -0.6270  0.3802`\
+`#> sigma0_3_1  0.2 0.2401 5 -0.3918  0.1870`\
+`#> sigma0_2_2  1.0 0.2192 5  0.3439  0.7978`\
+`#> sigma0_3_2  0.2 0.2037 5 -0.1410  0.3339`\
+`#> sigma0_3_3  1.0 0.2906 5  0.2205  0.8772`\
+[`summary`](https://rdrr.io/r/base/summary.html)`(``pb``, type ``=`` ``"bc"``)`\
+`#> Call:`\
+`#> PBSSMVARFixed(R = R, path = path, prefix = prefix, n = n, time = time, `\
+`#>     mu0 = mu0, sigma0_l = sigma0_l, alpha = alpha, beta = beta, `\
+`#>     psi_l = psi_l, ncores = parallel::detectCores(), seed = 42)`\
+`#> `\
+`#> Parametric bootstrap confidence intervals.`\
+`#> type = "bc"`\
+`#>             est     se R    2.5%   97.5%`\
+`#> beta_1_1    0.7 0.0240 5  0.6960  0.7461`\
+`#> beta_2_1    0.5 0.0285 5  0.4810  0.5428`\
+`#> beta_3_1   -0.1 0.0509 5 -0.1472 -0.0299`\
+`#> beta_1_2    0.0 0.0286 5 -0.0409  0.0247`\
+`#> beta_2_2    0.6 0.0139 5  0.5923  0.6164`\
+`#> beta_3_2    0.4 0.0419 5  0.3738  0.4436`\
+`#> beta_1_3    0.0 0.0472 5 -0.0456  0.0529`\
+`#> beta_2_3    0.0 0.0295 5 -0.0328  0.0239`\
+`#> beta_3_3    0.5 0.0251 5  0.4697  0.5215`\
+`#> psi_1_1     0.1 0.0079 5  0.0929  0.1104`\
+`#> psi_2_2     0.1 0.0072 5  0.0937  0.1093`\
+`#> psi_3_3     0.1 0.0013 5  0.0998  0.1018`\
+`#> mu0_1_1     0.0 0.4481 5 -0.6235  0.3567`\
+`#> mu0_2_1     0.0 0.6080 5 -0.9248  0.3427`\
+`#> mu0_3_1     0.0 0.5492 5 -0.5772  0.7394`\
+`#> sigma0_1_1  1.0 0.6835 5  0.2235  1.6833`\
+`#> sigma0_2_1  0.2 0.4341 5 -0.5350  0.3867`\
+`#> sigma0_3_1  0.2 0.2401 5  0.1995  0.1995`\
+`#> sigma0_2_2  1.0 0.2192 5  0.7997  0.7997`\
+`#> sigma0_3_2  0.2 0.2037 5 -0.0351  0.3510`\
+`#> sigma0_3_3  1.0 0.2906 5  0.9096  0.9096`
 
 ## References
 

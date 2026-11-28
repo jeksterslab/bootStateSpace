@@ -36,7 +36,7 @@ PBSSMVARFixed(
   stopval = -9999,
   ftol_rel = -1,
   ftol_abs = -1,
-  maxeval = as.integer(-1),
+  maxeval = 10000L,
   maxtime = -1,
   ncores = NULL,
   seed = NULL,
@@ -70,29 +70,29 @@ PBSSMVARFixed(
 - mu0:
 
   Numeric vector. Mean of initial latent variable values
-  (\\\boldsymbol{\mu}\_{\boldsymbol{\eta} \mid 0}\\).
+  (\\(\boldsymbol{\mu}\_{0}\\)).
 
 - sigma0_l:
 
   Numeric matrix. Cholesky factorization (`t(chol(sigma0))`) of the
   covariance matrix of initial latent variable values
-  (\\\boldsymbol{\Sigma}\_{\boldsymbol{\eta} \mid 0}\\).
+  (\\(\boldsymbol{\Sigma}\_{0}\\)).
 
 - alpha:
 
   Numeric vector. Vector of constant values for the dynamic model
-  (\\\boldsymbol{\alpha}\\).
+  (\\(\boldsymbol{\alpha}\\)).
 
 - beta:
 
   Numeric matrix. Transition matrix relating the values of the latent
   variables at the previous to the current time point
-  (\\\boldsymbol{\beta}\\).
+  (\\(\boldsymbol{\beta}\\)).
 
 - psi_l:
 
   Numeric matrix. Cholesky factorization (`t(chol(psi))`) of the
-  covariance matrix of the process noise (\\\boldsymbol{\Psi}\\).
+  covariance matrix of the process noise (\\(\boldsymbol{\Psi}\\)).
 
 - type:
 
@@ -107,7 +107,7 @@ PBSSMVARFixed(
 - gamma:
 
   Numeric matrix. Matrix linking the covariates to the latent variables
-  at current time point (\\\boldsymbol{\Gamma}\\).
+  at current time point (\\(\boldsymbol{\Gamma}\\)).
 
 - mu0_fixed:
 
@@ -122,7 +122,7 @@ PBSSMVARFixed(
 
 - alpha_level:
 
-  Numeric vector. Significance level \\\alpha\\.
+  Numeric vector. Significance level \\(\alpha\\).
 
 - optimization_flag:
 
@@ -180,7 +180,10 @@ PBSSMVARFixed(
 
 - maxeval:
 
-  Stopping criteria option for parameter optimization. See
+  Stopping criteria option for parameter optimization: the maximum
+  number of evaluations of the objective function in each bootstrap fit.
+  The default `10000L` caps a fit that does not converge (see the
+  section Optimizer cap); `-1` removes the cap. See
   [`dynr::dynr.model()`](https://rdrr.io/pkg/dynr/man/dynr.model.html)
   for more details.
 
@@ -220,15 +223,20 @@ following elements:
 
 - thetahatstar:
 
-  Sampling distribution of \\\boldsymbol{\hat{\theta}}\\.
+  Sampling distribution of \\(\boldsymbol{\hat{\theta}}\\).
+
+- exitflag:
+
+  Exit code of the optimizer for each replication (see Optimizer cap).
 
 - vcov:
 
-  Sampling variance-covariance matrix of \\\boldsymbol{\hat{\theta}}\\.
+  Sampling variance-covariance matrix of
+  \\(\boldsymbol{\hat{\theta}}\\).
 
 - est:
 
-  Vector of estimated \\\boldsymbol{\hat{\theta}}\\.
+  Vector of estimated \\(\boldsymbol{\hat{\theta}}\\).
 
 - fun:
 
@@ -243,37 +251,38 @@ following elements:
 ### Type 0
 
 The measurement model is given by \$\$ \mathbf{y}\_{i, t} =
-\boldsymbol{\eta}\_{i, t} \$\$ where \\\mathbf{y}\_{i, t}\\ represents a
-vector of observed variables and \\\boldsymbol{\eta}\_{i, t}\\ a vector
-of latent variables for individual \\i\\ and time \\t\\. Since the
-observed and latent variables are equal, we only generate data from the
-dynamic structure.
+\boldsymbol{\eta}\_{i, t} \$\$ where \\(\mathbf{y}\_{i, t}\\) represents
+a vector of observed variables and \\(\boldsymbol{\eta}\_{i, t}\\) a
+vector of latent variables for individual \\(i\\) and time \\(t\\).
+Since the observed and latent variables are equal, we only generate data
+from the dynamic structure.
 
 The dynamic structure is given by \$\$ \boldsymbol{\eta}\_{i, t} =
 \boldsymbol{\alpha} + \boldsymbol{\beta} \boldsymbol{\eta}\_{i, t - 1} +
 \boldsymbol{\zeta}\_{i, t}, \quad \mathrm{with} \quad
 \boldsymbol{\zeta}\_{i, t} \sim \mathcal{N} \left( \mathbf{0},
-\boldsymbol{\Psi} \right) \$\$ where \\\boldsymbol{\eta}\_{i, t}\\,
-\\\boldsymbol{\eta}\_{i, t - 1}\\, and \\\boldsymbol{\zeta}\_{i, t}\\
-are random variables, and \\\boldsymbol{\alpha}\\,
-\\\boldsymbol{\beta}\\, and \\\boldsymbol{\Psi}\\ are model parameters.
-Here, \\\boldsymbol{\eta}\_{i, t}\\ is a vector of latent variables at
-time \\t\\ and individual \\i\\, \\\boldsymbol{\eta}\_{i, t - 1}\\
-represents a vector of latent variables at time \\t - 1\\ and individual
-\\i\\, and \\\boldsymbol{\zeta}\_{i, t}\\ represents a vector of dynamic
-noise at time \\t\\ and individual \\i\\. \\\boldsymbol{\alpha}\\
-denotes a vector of intercepts, \\\boldsymbol{\beta}\\ a matrix of
+\boldsymbol{\Psi} \right) \$\$ where \\(\boldsymbol{\eta}\_{i, t}\\),
+\\(\boldsymbol{\eta}\_{i, t - 1}\\), and \\(\boldsymbol{\zeta}\_{i,
+t}\\) are random variables, and \\(\boldsymbol{\alpha}\\),
+\\(\boldsymbol{\beta}\\), and \\(\boldsymbol{\Psi}\\) are model
+parameters. Here, \\(\boldsymbol{\eta}\_{i, t}\\) is a vector of latent
+variables at time \\(t\\) and individual \\(i\\),
+\\(\boldsymbol{\eta}\_{i, t - 1}\\) represents a vector of latent
+variables at time \\(t - 1\\) and individual \\(i\\), and
+\\(\boldsymbol{\zeta}\_{i, t}\\) represents a vector of dynamic noise at
+time \\(t\\) and individual \\(i\\). \\(\boldsymbol{\alpha}\\) denotes a
+vector of intercepts, \\(\boldsymbol{\beta}\\) a matrix of
 autoregression and cross regression coefficients, and
-\\\boldsymbol{\Psi}\\ the covariance matrix of \\\boldsymbol{\zeta}\_{i,
-t}\\.
+\\(\boldsymbol{\Psi}\\) the covariance matrix of
+\\(\boldsymbol{\zeta}\_{i, t}\\).
 
 An alternative representation of the dynamic noise is given by \$\$
 \boldsymbol{\zeta}\_{i, t} = \boldsymbol{\Psi}^{\frac{1}{2}}
 \mathbf{z}\_{i, t}, \quad \mathrm{with} \quad \mathbf{z}\_{i, t} \sim
-\mathcal{N} \left( \mathbf{0}, \mathbf{I} \right) \$\$ where \\ \left(
+\mathcal{N} \left( \mathbf{0}, \mathbf{I} \right) \$\$ where \\( \left(
 \boldsymbol{\Psi}^{\frac{1}{2}} \right) \left(
 \boldsymbol{\Psi}^{\frac{1}{2}} \right)^{\prime} = \boldsymbol{\Psi} .
-\\
+\\)
 
 ### Type 1
 
@@ -285,9 +294,56 @@ The dynamic structure is given by \$\$ \boldsymbol{\eta}\_{i, t} =
 \boldsymbol{\Gamma} \mathbf{x}\_{i, t} + \boldsymbol{\zeta}\_{i, t},
 \quad \mathrm{with} \quad \boldsymbol{\zeta}\_{i, t} \sim \mathcal{N}
 \left( \mathbf{0}, \boldsymbol{\Psi} \right) \$\$ where
-\\\mathbf{x}\_{i, t}\\ represents a vector of covariates at time \\t\\
-and individual \\i\\, and \\\boldsymbol{\Gamma}\\ the coefficient matrix
-linking the covariates to the latent variables.
+\\(\mathbf{x}\_{i, t}\\) represents a vector of covariates at time
+\\(t\\) and individual \\(i\\), and \\(\boldsymbol{\Gamma}\\) the
+coefficient matrix linking the covariates to the latent variables.
+
+## Optimizer cap
+
+Each bootstrap replication is fitted with
+[`dynr::dynr.cook()`](https://rdrr.io/pkg/dynr/man/dynr.cook.html). On
+some data sets the optimizer keeps evaluating the likelihood near the
+optimum without meeting the tolerance `xtol_rel`, so a single
+replication could run for minutes or without bound. By default,
+`maxeval = 10000L` stops such a fit after 10,000 evaluations of the
+objective function; typical fits converge with far fewer evaluations, so
+the cap does not change their estimates. A capped fit keeps the best
+estimates found so far, and its draw enters `thetahatstar` like any
+other draw. The element `exitflag` of the returned object holds the
+optimizer's exit code for each replication: 1 to 4 when the fit
+converged, 5 when `maxeval` was reached, 6 when `maxtime` was reached,
+and a negative value when the optimizer failed.
+[`print()`](https://rdrr.io/r/base/print.html) and
+[`summary()`](https://rdrr.io/r/base/summary.html) report the number of
+fits that did not converge. Set `maxeval = -1` to remove the cap.
+
+## Parametric bootstrap
+
+Let \\(\boldsymbol{\hat{\theta}}\\) be the vector of parameter estimates
+supplied as arguments (for example, `beta`, `psi_l`, and `theta_l`),
+returned as `est`. For each replication \\(b = 1, \dots, R\\), a data
+set with `n` individuals and `time` measurement occasions is simulated
+from the model with \\(\boldsymbol{\theta} =
+\boldsymbol{\hat{\theta}}\\) (see Details), and the model is fitted to
+it with
+[`dynr::dynr.cook()`](https://rdrr.io/pkg/dynr/man/dynr.cook.html),
+which gives the draw \\(\boldsymbol{\hat{\theta}}^{\ast}\_{b}\\) (an
+element of `thetahatstar`). The sampling variance-covariance matrix
+(`vcov`) is \$\$ \frac{1}{R - 1} \sum\_{b = 1}^{R} \left(
+\boldsymbol{\hat{\theta}}^{\ast}\_{b} - \boldsymbol{\bar{\theta}}^{\ast}
+\right) \left( \boldsymbol{\hat{\theta}}^{\ast}\_{b} -
+\boldsymbol{\bar{\theta}}^{\ast} \right)^{\prime} , \$\$ where
+\\(\boldsymbol{\bar{\theta}}^{\ast}\\) is the mean of the draws. For a
+parameter \\(\theta\\) and a significance level \\(\alpha\\), the
+percentile interval (`type = "pc"`) has the \\(\alpha / 2\\) and \\(1 -
+\alpha / 2\\) quantiles of the draws as limits. The bias-corrected
+interval (`type = "bc"`) uses the quantiles at the probabilities \$\$
+\Phi \left( 2 z_0 \pm z\_{1 - \alpha / 2} \right), \quad z_0 = \Phi^{-1}
+\left( \frac{ \\# \left\\{ \hat{\theta}^{\ast}\_{b} \< \hat{\theta}
+\right\\} }{R} \right) , \$\$ where \\(\Phi\\) is the standard normal
+distribution function and \\(z\_{1 - \alpha / 2}\\) its \\(1 - \alpha /
+2\\) quantile. The quantiles are of type 7, as in
+[`stats::quantile()`](https://rdrr.io/r/stats/quantile.html).
 
 ## References
 
@@ -300,9 +356,9 @@ Multidisciplinary Journal*, 17(2), 303–332.
 ## See also
 
 Other Bootstrap for State Space Models Functions:
-[`PBSSMFixed()`](https://github.com/jeksterslab/bootStateSpace/reference/PBSSMFixed.md),
-[`PBSSMLinSDEFixed()`](https://github.com/jeksterslab/bootStateSpace/reference/PBSSMLinSDEFixed.md),
-[`PBSSMOUFixed()`](https://github.com/jeksterslab/bootStateSpace/reference/PBSSMOUFixed.md)
+[`PBSSMFixed()`](https://jeksterslab.github.io/bootStateSpace/reference/PBSSMFixed.md),
+[`PBSSMLinSDEFixed()`](https://jeksterslab.github.io/bootStateSpace/reference/PBSSMLinSDEFixed.md),
+[`PBSSMOUFixed()`](https://jeksterslab.github.io/bootStateSpace/reference/PBSSMOUFixed.md)
 
 ## Author
 
@@ -312,7 +368,7 @@ Ivan Jacob Agaloos Pesigan
 
 ``` r
 if (FALSE) { # \dontrun{
-# prepare parameters
+# Prepare parameters --------------------------------------------------------
 ## number of individuals
 n <- 5
 ## time points
@@ -327,6 +383,7 @@ beta <- 0.50 * diag(p)
 psi <- 0.001 * diag(p)
 psi_l <- t(chol(psi))
 
+# Parametric bootstrap ------------------------------------------------------
 path <- tempdir()
 
 pb <- PBSSMVARFixed(
@@ -344,6 +401,8 @@ pb <- PBSSMVARFixed(
   ncores = 1, # consider using multiple cores
   seed = 42
 )
+
+# Methods -------------------------------------------------------------------
 print(pb)
 summary(pb)
 confint(pb)

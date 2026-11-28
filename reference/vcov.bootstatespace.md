@@ -24,6 +24,14 @@ vcov(object, ...)
 
 Returns the variance-covariance matrix of estimates.
 
+## References
+
+Chow, S.-M., Ho, M. R., Hamaker, E. L., & Dolan, C. V. (2010).
+Equivalence and differences between structural equation modeling and
+state-space modeling techniques. *Structural Equation Modeling: A
+Multidisciplinary Journal*, 17(2), 303–332.
+[doi:10.1080/10705511003661553](https://doi.org/10.1080/10705511003661553)
+
 ## Author
 
 Ivan Jacob Agaloos Pesigan
@@ -32,7 +40,7 @@ Ivan Jacob Agaloos Pesigan
 
 ``` r
 if (FALSE) { # \dontrun{
-# prepare parameters
+# Prepare parameters --------------------------------------------------------
 ## number of individuals
 n <- 5
 ## time points
@@ -47,6 +55,7 @@ beta <- 0.50 * diag(p)
 psi <- 0.001 * diag(p)
 psi_l <- t(chol(psi))
 
+# Parametric bootstrap ------------------------------------------------------
 path <- tempdir()
 
 pb <- PBSSMVARFixed(
@@ -64,6 +73,8 @@ pb <- PBSSMVARFixed(
   ncores = 1, # consider using multiple cores
   seed = 42
 )
+
+# Methods -------------------------------------------------------------------
 vcov(pb)
 } # }
 ```

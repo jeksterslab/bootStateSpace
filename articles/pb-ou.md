@@ -232,70 +232,66 @@ Let $`\Delta t = 0.1`$.
 
 ### R Function Arguments
 
-``` r
-
-n
-#> [1] 5
-time
-#> [1] 100
-delta_t
-#> [1] 0.1
-mu0
-#> [1] 0 0 0
-sigma0
-#>      [,1] [,2] [,3]
-#> [1,]  1.0  0.2  0.2
-#> [2,]  0.2  1.0  0.2
-#> [3,]  0.2  0.2  1.0
-sigma0_l # sigma0_l <- t(chol(sigma0))
-#>      [,1]      [,2]      [,3]
-#> [1,]  1.0 0.0000000 0.0000000
-#> [2,]  0.2 0.9797959 0.0000000
-#> [3,]  0.2 0.1632993 0.9660918
-mu
-#> [1] 0 0 0
-phi
-#>        [,1]   [,2]   [,3]
-#> [1,] -0.357  0.000  0.000
-#> [2,]  0.771 -0.511  0.000
-#> [3,] -0.450  0.729 -0.693
-sigma
-#>             [,1]       [,2]        [,3]
-#> [1,]  0.24455556 0.02201587 -0.05004762
-#> [2,]  0.02201587 0.07067800  0.01539456
-#> [3,] -0.05004762 0.01539456  0.07553061
-sigma_l # sigma_l <- t(chol(sigma))
-#>             [,1]      [,2]     [,3]
-#> [1,]  0.49452559 0.0000000 0.000000
-#> [2,]  0.04451917 0.2620993 0.000000
-#> [3,] -0.10120330 0.0759256 0.243975
-nu
-#> [1] 0 0 0
-lambda
-#>      [,1] [,2] [,3]
-#> [1,]    1    0    0
-#> [2,]    0    1    0
-#> [3,]    0    0    1
-theta
-#>      [,1] [,2] [,3]
-#> [1,]  0.2  0.0  0.0
-#> [2,]  0.0  0.2  0.0
-#> [3,]  0.0  0.0  0.2
-theta_l # theta_l <- t(chol(theta))
-#>           [,1]      [,2]      [,3]
-#> [1,] 0.4472136 0.0000000 0.0000000
-#> [2,] 0.0000000 0.4472136 0.0000000
-#> [3,] 0.0000000 0.0000000 0.4472136
-```
+\
+`n`\
+`#> [1] 5`\
+`time`\
+`#> [1] 100`\
+`delta_t`\
+`#> [1] 0.1`\
+`mu0`\
+`#> [1] 0 0 0`\
+`sigma0`\
+`#>      [,1] [,2] [,3]`\
+`#> [1,]  1.0  0.2  0.2`\
+`#> [2,]  0.2  1.0  0.2`\
+`#> [3,]  0.2  0.2  1.0`\
+`sigma0_l`` ``# sigma0_l <- t(chol(sigma0))`\
+`#>      [,1]      [,2]      [,3]`\
+`#> [1,]  1.0 0.0000000 0.0000000`\
+`#> [2,]  0.2 0.9797959 0.0000000`\
+`#> [3,]  0.2 0.1632993 0.9660918`\
+`mu`\
+`#> [1] 0 0 0`\
+`phi`\
+`#>        [,1]   [,2]   [,3]`\
+`#> [1,] -0.357  0.000  0.000`\
+`#> [2,]  0.771 -0.511  0.000`\
+`#> [3,] -0.450  0.729 -0.693`\
+`sigma`\
+`#>             [,1]       [,2]        [,3]`\
+`#> [1,]  0.24455556 0.02201587 -0.05004762`\
+`#> [2,]  0.02201587 0.07067800  0.01539456`\
+`#> [3,] -0.05004762 0.01539456  0.07553061`\
+`sigma_l`` ``# sigma_l <- t(chol(sigma))`\
+`#>             [,1]      [,2]     [,3]`\
+`#> [1,]  0.49452559 0.0000000 0.000000`\
+`#> [2,]  0.04451917 0.2620993 0.000000`\
+`#> [3,] -0.10120330 0.0759256 0.243975`\
+`nu`\
+`#> [1] 0 0 0`\
+`lambda`\
+`#>      [,1] [,2] [,3]`\
+`#> [1,]    1    0    0`\
+`#> [2,]    0    1    0`\
+`#> [3,]    0    0    1`\
+`theta`\
+`#>      [,1] [,2] [,3]`\
+`#> [1,]  0.2  0.0  0.0`\
+`#> [2,]  0.0  0.2  0.0`\
+`#> [3,]  0.0  0.0  0.2`\
+`theta_l`` ``# theta_l <- t(chol(theta))`\
+`#>           [,1]      [,2]      [,3]`\
+`#> [1,] 0.4472136 0.0000000 0.0000000`\
+`#> [2,] 0.0000000 0.4472136 0.0000000`\
+`#> [3,] 0.0000000 0.0000000 0.4472136`
 
 ### Parametric Bootstrap
 
-``` r
-
-R <- 5L # use at least 1000 in actual research
-path <- getwd()
-prefix <- "ou"
-```
+\
+`R`` ``<-`` ``5L`` ``# use at least 1000 in actual research`\
+`path`` ``<-`` `[`getwd`](https://rdrr.io/r/base/getwd.html)`(``)`\
+`prefix`` ``<-`` ``"ou"`
 
 We use the `PBSSMOUFixed` function from the `bootStateSpace` package to
 perform parametric bootstraping using the parameters described above.
@@ -308,114 +304,110 @@ use all available CPU cores in the system.
 > ***NOTE:*** Fitting the Ornstein–Uhlenbeck model multiple times is
 > computationally intensive.
 
-``` r
-
-library(bootStateSpace)
-pb <- PBSSMOUFixed(
-  R = R,
-  path = path,
-  prefix = prefix,
-  n = n,
-  time = time,
-  delta_t = delta_t,
-  mu0 = mu0,
-  sigma0_l = sigma0_l,
-  mu = mu,
-  phi = phi,
-  sigma_l = sigma_l,
-  nu = nu,
-  lambda = lambda,
-  theta_l = theta_l,
-  ncores = parallel::detectCores(),
-  seed = 42
-)
-summary(pb)
-#> Call:
-#> PBSSMOUFixed(R = R, path = path, prefix = prefix, n = n, time = time, 
-#>     delta_t = delta_t, mu0 = mu0, sigma0_l = sigma0_l, mu = mu, 
-#>     phi = phi, sigma_l = sigma_l, nu = nu, lambda = lambda, theta_l = theta_l, 
-#>     ncores = parallel::detectCores(), seed = 42)
-#> 
-#> Parametric bootstrap confidence intervals.
-#> type = "pc"
-#>                est     se R    2.5%   97.5%
-#> phi_1_1    -0.3570 0.2067 5 -0.7681 -0.2681
-#> phi_2_1     0.7710 0.0606 5  0.7301  0.8703
-#> phi_3_1    -0.4500 0.1070 5 -0.4423 -0.1996
-#> phi_1_2     0.0000 0.1336 5 -0.0799  0.2284
-#> phi_2_2    -0.5110 0.0819 5 -0.6054 -0.4144
-#> phi_3_2     0.7290 0.1474 5  0.4641  0.8199
-#> phi_1_3     0.0000 0.1079 5 -0.1023  0.1420
-#> phi_2_3     0.0000 0.0692 5 -0.1269  0.0487
-#> phi_3_3    -0.6930 0.1380 5 -0.7886 -0.4967
-#> sigma_1_1   0.2446 0.0465 5  0.1845  0.2932
-#> sigma_2_1   0.0220 0.0359 5 -0.0338  0.0570
-#> sigma_3_1  -0.0500 0.0290 5 -0.0919 -0.0311
-#> sigma_2_2   0.0707 0.0253 5  0.0286  0.0872
-#> sigma_3_2   0.0154 0.0195 5 -0.0008  0.0477
-#> sigma_3_3   0.0755 0.0230 5  0.0414  0.0984
-#> theta_1_1   0.2000 0.0206 5  0.1685  0.2196
-#> theta_2_2   0.2000 0.0148 5  0.1885  0.2221
-#> theta_3_3   0.2000 0.0096 5  0.2035  0.2271
-#> mu0_1_1     0.0000 0.7517 5 -1.0119  0.7672
-#> mu0_2_1     0.0000 0.6410 5 -0.7538  0.7690
-#> mu0_3_1     0.0000 0.2653 5 -0.2684  0.3747
-#> sigma0_1_1  1.0000 0.3442 5  0.2519  1.0910
-#> sigma0_2_1  0.2000 0.2097 5 -0.3476  0.1201
-#> sigma0_3_1  0.2000 0.4591 5 -0.2634  0.8584
-#> sigma0_2_2  1.0000 0.5203 5  0.2909  1.5457
-#> sigma0_3_2  0.2000 0.3055 5 -0.3128  0.4445
-#> sigma0_3_3  1.0000 1.1989 5  0.0523  2.7856
-summary(pb, type = "bc")
-#> Call:
-#> PBSSMOUFixed(R = R, path = path, prefix = prefix, n = n, time = time, 
-#>     delta_t = delta_t, mu0 = mu0, sigma0_l = sigma0_l, mu = mu, 
-#>     phi = phi, sigma_l = sigma_l, nu = nu, lambda = lambda, theta_l = theta_l, 
-#>     ncores = parallel::detectCores(), seed = 42)
-#> 
-#> Parametric bootstrap confidence intervals.
-#> type = "bc"
-#>                est     se R    2.5%   97.5%
-#> phi_1_1    -0.3570 0.2067 5 -0.7105 -0.2624
-#> phi_2_1     0.7710 0.0606 5  0.7362  0.8733
-#> phi_3_1    -0.4500 0.1070 5 -0.4517 -0.2514
-#> phi_1_2     0.0000 0.1336 5 -0.0806  0.1987
-#> phi_2_2    -0.5110 0.0819 5 -0.6129 -0.4161
-#> phi_3_2     0.7290 0.1474 5  0.5581  0.8434
-#> phi_1_3     0.0000 0.1079 5 -0.1026  0.1240
-#> phi_2_3     0.0000 0.0692 5 -0.0598  0.0572
-#> phi_3_3    -0.6930 0.1380 5 -0.7904 -0.5047
-#> sigma_1_1   0.2446 0.0465 5  0.1802  0.2904
-#> sigma_2_1   0.0220 0.0359 5 -0.0253  0.0591
-#> sigma_3_1  -0.0500 0.0290 5 -0.0923 -0.0329
-#> sigma_2_2   0.0707 0.0253 5  0.0422  0.0891
-#> sigma_3_2   0.0154 0.0195 5 -0.0035  0.0329
-#> sigma_3_3   0.0755 0.0230 5  0.0447  0.1000
-#> theta_1_1   0.2000 0.0206 5  0.1666  0.2172
-#> theta_2_2   0.2000 0.0148 5  0.1884  0.2199
-#> theta_3_3   0.2000 0.0096 5  0.2024  0.2024
-#> mu0_1_1     0.0000 0.7517 5 -1.0820  0.7396
-#> mu0_2_1     0.0000 0.6410 5 -0.8088  0.7379
-#> mu0_3_1     0.0000 0.2653 5 -0.2385  0.3916
-#> sigma0_1_1  1.0000 0.3442 5  0.8007  1.1095
-#> sigma0_2_1  0.2000 0.2097 5  0.1218  0.1218
-#> sigma0_3_1  0.2000 0.4591 5 -0.2835  0.7808
-#> sigma0_2_2  1.0000 0.5203 5  0.6259  1.6296
-#> sigma0_3_2  0.2000 0.3055 5 -0.0937  0.4891
-#> sigma0_3_3  1.0000 1.1989 5  0.1344  2.8335
-```
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`bootStateSpace`](https://github.com/jeksterslab/bootStateSpace)`)`\
+`pb`` ``<-`` `[`PBSSMOUFixed`](https://jeksterslab.github.io/bootStateSpace/reference/PBSSMOUFixed.md)`(`\
+`  R ``=`` ``R``,`\
+`  path ``=`` ``path``,`\
+`  prefix ``=`` ``prefix``,`\
+`  n ``=`` ``n``,`\
+`  time ``=`` ``time``,`\
+`  delta_t ``=`` ``delta_t``,`\
+`  mu0 ``=`` ``mu0``,`\
+`  sigma0_l ``=`` ``sigma0_l``,`\
+`  mu ``=`` ``mu``,`\
+`  phi ``=`` ``phi``,`\
+`  sigma_l ``=`` ``sigma_l``,`\
+`  nu ``=`` ``nu``,`\
+`  lambda ``=`` ``lambda``,`\
+`  theta_l ``=`` ``theta_l``,`\
+`  ncores ``=`` ``parallel``::`[`detectCores`](https://rdrr.io/r/parallel/detectCores.html)`(``)``,`\
+`  seed ``=`` ``42`\
+`)`\
+`#> Registered S3 method overwritten by 'car':`\
+`#>   method           from`\
+`#>   na.action.merMod lme4`\
+[`summary`](https://rdrr.io/r/base/summary.html)`(``pb``)`\
+`#> Call:`\
+`#> PBSSMOUFixed(R = R, path = path, prefix = prefix, n = n, time = time, `\
+`#>     delta_t = delta_t, mu0 = mu0, sigma0_l = sigma0_l, mu = mu, `\
+`#>     phi = phi, sigma_l = sigma_l, nu = nu, lambda = lambda, theta_l = theta_l, `\
+`#>     ncores = parallel::detectCores(), seed = 42)`\
+`#> `\
+`#> Parametric bootstrap confidence intervals.`\
+`#> type = "pc"`\
+`#>                est     se R    2.5%   97.5%`\
+`#> phi_1_1    -0.3570 0.6031 5 -1.3298  0.0867`\
+`#> phi_2_1     0.7710 0.3782 5  0.5803  1.4936`\
+`#> phi_3_1    -0.4500 0.5495 5 -1.3647 -0.0193`\
+`#> phi_1_2     0.0000 0.3516 5 -0.2273  0.5814`\
+`#> phi_2_2    -0.5110 0.2442 5 -1.0536 -0.5101`\
+`#> phi_3_2     0.7290 0.4539 5  0.2587  1.3884`\
+`#> phi_1_3     0.0000 0.4113 5 -0.8206  0.1118`\
+`#> phi_2_3     0.0000 0.1504 5 -0.0537  0.3128`\
+`#> phi_3_3    -0.6930 0.3938 5 -1.3293 -0.3247`\
+`#> sigma_1_1   0.2446 0.1433 5  0.1271  0.4927`\
+`#> sigma_2_1   0.0220 0.0519 5 -0.0101  0.1059`\
+`#> sigma_3_1  -0.0500 0.0580 5 -0.0863  0.0593`\
+`#> sigma_2_2   0.0707 0.0499 5  0.0360  0.1520`\
+`#> sigma_3_2   0.0154 0.0285 5 -0.0233  0.0438`\
+`#> sigma_3_3   0.0755 0.0379 5  0.0283  0.1131`\
+`#> theta_1_1   0.2000 0.0120 5  0.1864  0.2114`\
+`#> theta_2_2   0.2000 0.0179 5  0.1742  0.2161`\
+`#> theta_3_3   0.2000 0.0230 5  0.1767  0.2285`\
+`#> mu0_1_1     0.0000 0.3000 5 -0.7683 -0.0743`\
+`#> mu0_2_1     0.0000 0.4276 5 -0.5401  0.3893`\
+`#> mu0_3_1     0.0000 0.3624 5 -0.1555  0.7392`\
+`#> sigma0_1_1  1.0000 0.7675 5  0.1965  1.7934`\
+`#> sigma0_2_1  0.2000 0.2425 5 -0.0190  0.5806`\
+`#> sigma0_3_1  0.2000 0.2913 5 -0.0400  0.6311`\
+`#> sigma0_2_2  1.0000 0.5846 5  0.0327  1.4301`\
+`#> sigma0_3_2  0.2000 0.3353 5 -0.1497  0.6244`\
+`#> sigma0_3_3  1.0000 0.2146 5  0.2464  0.7469`\
+[`summary`](https://rdrr.io/r/base/summary.html)`(``pb``, type ``=`` ``"bc"``)`\
+`#> Call:`\
+`#> PBSSMOUFixed(R = R, path = path, prefix = prefix, n = n, time = time, `\
+`#>     delta_t = delta_t, mu0 = mu0, sigma0_l = sigma0_l, mu = mu, `\
+`#>     phi = phi, sigma_l = sigma_l, nu = nu, lambda = lambda, theta_l = theta_l, `\
+`#>     ncores = parallel::detectCores(), seed = 42)`\
+`#> `\
+`#> Parametric bootstrap confidence intervals.`\
+`#> type = "bc"`\
+`#>                est     se R    2.5%   97.5%`\
+`#> phi_1_1    -0.3570 0.6031 5 -1.2813  0.1148`\
+`#> phi_2_1     0.7710 0.3782 5  0.5688  1.3895`\
+`#> phi_3_1    -0.4500 0.5495 5 -0.8413  0.0447`\
+`#> phi_1_2     0.0000 0.3516 5 -0.2389  0.5416`\
+`#> phi_2_2    -0.5110 0.2442 5 -0.7121 -0.5054`\
+`#> phi_3_2     0.7290 0.4539 5  0.2021  0.9269`\
+`#> phi_1_3     0.0000 0.4113 5 -0.8579  0.0952`\
+`#> phi_2_3     0.0000 0.1504 5 -0.0616  0.1588`\
+`#> phi_3_3    -0.6930 0.3938 5 -0.8024 -0.2743`\
+`#> sigma_1_1   0.2446 0.1433 5  0.1113  0.3270`\
+`#> sigma_2_1   0.0220 0.0519 5 -0.0107  0.1002`\
+`#> sigma_3_1  -0.0500 0.0580 5 -0.0939  0.0120`\
+`#> sigma_2_2   0.0707 0.0499 5  0.0340  0.1467`\
+`#> sigma_3_2   0.0154 0.0285 5 -0.0258  0.0427`\
+`#> sigma_3_3   0.0755 0.0379 5  0.0315  0.1138`\
+`#> theta_1_1   0.2000 0.0120 5  0.1865  0.2115`\
+`#> theta_2_2   0.2000 0.0179 5  0.1726  0.2150`\
+`#> theta_3_3   0.2000 0.0230 5  0.1786  0.2291`\
+`#> mu0_1_1     0.0000 0.3000 5 -0.0698 -0.0698`\
+`#> mu0_2_1     0.0000 0.4276 5 -0.5577  0.3743`\
+`#> mu0_3_1     0.0000 0.3624 5 -0.1801  0.2942`\
+`#> sigma0_1_1  1.0000 0.7675 5  0.2005  1.8329`\
+`#> sigma0_2_1  0.2000 0.2425 5 -0.0292  0.5237`\
+`#> sigma0_3_1  0.2000 0.2913 5 -0.0304  0.6637`\
+`#> sigma0_2_2  1.0000 0.5846 5  0.4073  1.5214`\
+`#> sigma0_3_2  0.2000 0.3353 5 -0.0124  0.6863`\
+`#> sigma0_3_3  1.0000 0.2146 5  0.7498  0.7498`
 
 ## References
 
-Chow, S.-M., Losardo, D., Park, J., & Molenaar, P. C. M. (2023).
+Chow, S.-M., Losardo, D., Park, J. J., & Molenaar, P. C. M. (2023).
 Continuous-time dynamic models: Connections to structural equation
 models and other discrete-time models. In R. H. Hoyle (Ed.), *Handbook
 of structural equation modeling* (2nd ed.). The Guilford Press.
-
-Deboeck, P. R., & Preacher, K. J. (2015). No need to be discrete: A
-method for continuous time mediation analysis. *Structural Equation
-Modeling: A Multidisciplinary Journal*, *23*(1), 61–75.
-<https://doi.org/10.1080/10705511.2014.973960>
 
 Oravecz, Z., Tuerlinckx, F., & Vandekerckhove, J. (2011). A hierarchical
 latent stochastic differential equation model for affective dynamics.
