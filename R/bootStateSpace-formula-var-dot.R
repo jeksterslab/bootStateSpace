@@ -1,16 +1,16 @@
 .FormulaVAR <- function(p,
                         intercept) {
   formula <- lapply(
-    X = seq_len(p),
+    X = seq_len(length.out = p),
     FUN = function(i) {
       terms <- paste0(
         "(",
         "beta_",
         i,
         "_",
-        seq_len(p),
+        seq_len(length.out = p),
         " * eta_",
-        seq_len(p),
+        seq_len(length.out = p),
         ")",
         collapse = " + "
       )
@@ -24,7 +24,7 @@
   )
   if (intercept) {
     formula <- lapply(
-      X = seq_along(formula),
+      X = seq_along(along.with = formula),
       FUN = function(i) {
         paste0(
           formula[[i]],

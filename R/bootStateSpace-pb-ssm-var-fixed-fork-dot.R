@@ -30,8 +30,8 @@
   if (ncores > R) {
     ncores <- R
   }
-  if (!is.null(seed)) {
-    set.seed(seed)
+  if (!is.null(x = seed)) {
+    set.seed(seed = seed)
   }
   prep <- .PBSSMVARFixedPrepDynr(
     mu0 = mu0,
@@ -48,7 +48,7 @@
     )
   }
   parallel::mclapply(
-    X = seq_len(R),
+    X = seq_len(length.out = R),
     FUN = .PBSSMVARFixedData,
     path = path,
     prefix = prefix,
@@ -70,7 +70,7 @@
     )
   }
   parallel::mclapply(
-    X = seq_len(R),
+    X = seq_len(length.out = R),
     FUN = .PBFitDynr,
     path = path,
     prefix = prefix,
@@ -93,7 +93,7 @@
     mc.cores = ncores
   )
   thetahatstar <- parallel::mclapply(
-    X = seq_len(R),
+    X = seq_len(length.out = R),
     FUN = .PBCoefDynr,
     path = path,
     prefix = prefix,

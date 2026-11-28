@@ -39,7 +39,7 @@ PBSSMLinSDEFixed(
   stopval = -9999,
   ftol_rel = -1,
   ftol_abs = -1,
-  maxeval = as.integer(-1),
+  maxeval = 10000L,
   maxtime = -1,
   ncores = NULL,
   seed = NULL,
@@ -63,35 +63,35 @@ Number of individuals.}
 \item{time}{Positive integer.
 Number of time points.}
 
-\item{delta_t}{Numeric.
-Time interval
-(\eqn{\Delta_t}).}
+\item{delta_t}{Positive finite numeric scalar.
+Sampling interval \eqn{\Delta t}.}
 
 \item{mu0}{Numeric vector.
 Mean of initial latent variable values
-(\eqn{\boldsymbol{\mu}_{\boldsymbol{\eta} \mid 0}}).}
+(\eqn{\boldsymbol{\mu}_{0}}).}
 
 \item{sigma0_l}{Numeric matrix.
 Cholesky factorization (\code{t(chol(sigma0))})
 of the covariance matrix
 of initial latent variable values
-(\eqn{\boldsymbol{\Sigma}_{\boldsymbol{\eta} \mid 0}}).}
+(\eqn{\boldsymbol{\Sigma}_{0}}).}
 
-\item{iota}{Numeric vector.
+\item{iota}{Numeric vector of length \eqn{q}.
 An unobserved term that is constant over time
 (\eqn{\boldsymbol{\iota}}).}
 
-\item{phi}{Numeric matrix.
+\item{phi}{Numeric \eqn{q \times q} matrix.
 The drift matrix
 which represents the rate of change of the solution
 in the absence of any random fluctuations
 (\eqn{\boldsymbol{\Phi}}).}
 
-\item{sigma_l}{Numeric matrix.
-Cholesky factorization (\code{t(chol(sigma))})
-of the covariance matrix of volatility
-or randomness in the process
-(\eqn{\boldsymbol{\Sigma}}).}
+\item{sigma_l}{Numeric \eqn{q \times q} matrix.
+Lower triangular factor of the continuous-time diffusion covariance:
+\code{sigma_l \%*\% t(sigma_l)}. For a positive-definite covariance matrix
+\code{sigma}, use \code{t(chol(sigma))}.
+The factor must be lower triangular with a non-negative diagonal.
+Zero and positive-semidefinite covariances are allowed.}
 
 \item{nu}{Numeric vector.
 Vector of intercept values for the measurement model
@@ -177,7 +177,12 @@ for parameter optimization.
 See \code{\link[dynr:dynr.model]{dynr::dynr.model()}} for more details.}
 
 \item{maxeval}{Stopping criteria option
-for parameter optimization.
+for parameter optimization:
+the maximum number of evaluations of the objective function
+in each bootstrap fit.
+The default \code{10000L} caps a fit that does not converge
+(see the section Optimizer cap);
+\code{-1} removes the cap.
 See \code{\link[dynr:dynr.model]{dynr::dynr.model()}} for more details.}
 
 \item{maxtime}{Stopping criteria option
@@ -206,6 +211,8 @@ of class \code{bootstatespace} which is a list with the following elements:
 \item{args}{Function arguments.}
 \item{thetahatstar}{Sampling distribution of
 \eqn{\boldsymbol{\hat{\theta}}}.}
+\item{exitflag}{Exit code of the optimizer for each replication
+(see Optimizer cap).}
 \item{vcov}{Sampling variance-covariance matrix of
 \eqn{\boldsymbol{\hat{\theta}}}.}
 \item{est}{Vector of estimated
@@ -506,9 +513,81 @@ where \eqn{p} is the number of latent variables and
 \eqn{\Delta t} is the time interval.
 }
 }
+\section{Optimizer cap}{
+
+Each bootstrap replication is fitted with \code{\link[dynr:dynr.cook]{dynr::dynr.cook()}}.
+On some data sets the optimizer keeps evaluating the likelihood
+near the optimum without meeting the tolerance \code{xtol_rel},
+so a single replication could run for minutes or without bound.
+By default, \code{maxeval = 10000L} stops such a fit after
+10,000 evaluations of the objective function;
+typical fits converge with far fewer evaluations,
+so the cap does not change their estimates.
+A capped fit keeps the best estimates found so far,
+and its draw enters \code{thetahatstar} like any other draw.
+The element \code{exitflag} of the returned object holds
+the optimizer's exit code for each replication:
+1 to 4 when the fit converged,
+5 when \code{maxeval} was reached,
+6 when \code{maxtime} was reached,
+and a negative value when the optimizer failed.
+\code{\link[=print]{print()}} and \code{\link[=summary]{summary()}} report the number of fits
+that did not converge.
+Set \code{maxeval = -1} to remove the cap.
+}
+
+\section{Parametric bootstrap}{
+
+Let \eqn{\boldsymbol{\hat{\theta}}} be the vector of parameter estimates
+supplied as arguments (for example, \code{beta}, \code{psi_l}, and \code{theta_l}),
+returned as \code{est}.
+For each replication \eqn{b = 1, \dots, R},
+a data set with \code{n} individuals and \code{time} measurement occasions
+is simulated from the model
+with \eqn{\boldsymbol{\theta} = \boldsymbol{\hat{\theta}}}
+(see Details),
+and the model is fitted to it with \code{\link[dynr:dynr.cook]{dynr::dynr.cook()}},
+which gives the draw \eqn{\boldsymbol{\hat{\theta}}^{\ast}_{b}}
+(an element of \code{thetahatstar}).
+The sampling variance-covariance matrix (\code{vcov}) is
+\deqn{
+    \frac{1}{R - 1}
+    \sum_{b = 1}^{R}
+    \left(
+      \boldsymbol{\hat{\theta}}^{\ast}_{b}
+      - \boldsymbol{\bar{\theta}}^{\ast}
+    \right)
+    \left(
+      \boldsymbol{\hat{\theta}}^{\ast}_{b}
+      - \boldsymbol{\bar{\theta}}^{\ast}
+    \right)^{\prime} ,
+  }
+where \eqn{\boldsymbol{\bar{\theta}}^{\ast}} is the mean of the draws.
+For a parameter \eqn{\theta} and a significance level \eqn{\alpha},
+the percentile interval (\code{type = "pc"})
+has the \eqn{\alpha / 2} and \eqn{1 - \alpha / 2} quantiles
+of the draws as limits.
+The bias-corrected interval (\code{type = "bc"})
+uses the quantiles at the probabilities
+\deqn{
+    \Phi \left( 2 z_0 \pm z_{1 - \alpha / 2} \right),
+    \quad
+    z_0 =
+    \Phi^{-1}
+    \left(
+      \frac{
+        \# \left\{ \hat{\theta}^{\ast}_{b} < \hat{\theta} \right\}
+      }{R}
+    \right) ,
+  }
+where \eqn{\Phi} is the standard normal distribution function
+and \eqn{z_{1 - \alpha / 2}} its \eqn{1 - \alpha / 2} quantile.
+The quantiles are of type 7, as in \code{\link[stats:quantile]{stats::quantile()}}.
+}
+
 \examples{
 \dontrun{
-# prepare parameters
+# Prepare parameters --------------------------------------------------------
 ## number of individuals
 n <- 5
 ## time points
@@ -546,6 +625,7 @@ lambda <- diag(k)
 theta <- 0.001 * diag(k)
 theta_l <- t(chol(theta))
 
+# Parametric bootstrap ------------------------------------------------------
 path <- tempdir()
 
 pb <- PBSSMLinSDEFixed(
@@ -567,6 +647,8 @@ pb <- PBSSMLinSDEFixed(
   ncores = 1, # consider using multiple cores
   seed = 42
 )
+
+# Methods -------------------------------------------------------------------
 print(pb)
 summary(pb)
 confint(pb)
@@ -587,10 +669,10 @@ and state-space modeling techniques.
 \doi{10.1080/10705511003661553}
 }
 \seealso{
-Other Bootstrap for State Space Models Functions: 
-\code{\link{PBSSMFixed}()},
-\code{\link{PBSSMOUFixed}()},
-\code{\link{PBSSMVARFixed}()}
+Other Bootstrap for State Space Models Functions:
+\code{\link[=PBSSMFixed]{PBSSMFixed()}},
+\code{\link[=PBSSMOUFixed]{PBSSMOUFixed()}},
+\code{\link[=PBSSMVARFixed]{PBSSMVARFixed()}}
 }
 \author{
 Ivan Jacob Agaloos Pesigan

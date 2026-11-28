@@ -22,7 +22,7 @@
 .PBCI <- function(object,
                   alpha,
                   type) {
-  if (is.null(alpha)) {
+  if (is.null(x = alpha)) {
     alpha <- object$args$alpha_level
   }
   probs <- .PCProbs(alpha = alpha)
@@ -30,16 +30,16 @@
     what = "rbind",
     args = object$thetahatstar
   )
-  thetahatstar <- unname(thetahatstar)
-  colnames(thetahatstar) <- names(object$est)
+  thetahatstar <- unname(obj = thetahatstar)
+  colnames(x = thetahatstar) <- names(x = object$est)
   thetahat <- object$est
-  k <- dim(thetahatstar)[2]
+  k <- dim(x = thetahatstar)[2]
   ci <- vector(
     mode = "list",
     length = k
   )
   if (type == "pc") {
-    for (i in seq_len(k)) {
+    for (i in seq_len(length.out = k)) {
       ci[[i]] <- .PCCI(
         thetahatstar = thetahatstar[, i],
         thetahat = thetahat[[i]],
@@ -49,7 +49,7 @@
   }
   if (type == "bc") {
     z1 <- .Z1(probs = probs)
-    for (i in seq_len(k)) {
+    for (i in seq_len(length.out = k)) {
       ci[[i]] <- .BCCI(
         thetahatstar = thetahatstar[, i],
         thetahat = thetahat[[i]],
@@ -66,6 +66,6 @@
     what = "rbind",
     args = ci
   )
-  rownames(ci) <- names(thetahat)
+  rownames(x = ci) <- names(x = thetahat)
   ci
 }

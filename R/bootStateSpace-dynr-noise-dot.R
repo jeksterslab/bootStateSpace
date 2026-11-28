@@ -4,7 +4,7 @@
   .GenerateLabels <- function(x,
                               label) {
     params <- .LabelSym(
-      p = dim(x)[1],
+      p = dim(x = x)[1],
       label = label
     )
     zero_indices <- which(
@@ -14,15 +14,19 @@
     params[zero_indices] <- "fixed"
     params
   }
-  theta <- tcrossprod(theta_l)
-  process <- tcrossprod(process_l)
+  theta <- tcrossprod(x = theta_l)
+  process <- tcrossprod(x = process_l)
   params_observed <- .GenerateLabels(
     x = theta,
     label = "theta"
   )
   params_latent <- .GenerateLabels(
     x = process,
-    label = if (continuous) "sigma" else "psi"
+    label = if (continuous) {
+      "sigma"
+    } else {
+      "psi"
+    }
   )
   dynr::prep.noise(
     values.latent = process,

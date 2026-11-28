@@ -20,6 +20,28 @@
 #' @inheritParams dynr::dynr.cook
 #' @inherit simStateSpace::SimSSMOUFixed details
 #' @inherit PBSSMFixed references
+#' @inheritSection PBSSMFixed Parametric bootstrap
+#'
+#' @section Optimizer cap:
+#'   Each bootstrap replication is fitted with [dynr::dynr.cook()].
+#'   On some data sets the optimizer keeps evaluating the likelihood
+#'   near the optimum without meeting the tolerance `xtol_rel`,
+#'   so a single replication could run for minutes or without bound.
+#'   By default, `maxeval = 10000L` stops such a fit after
+#'   10,000 evaluations of the objective function;
+#'   typical fits converge with far fewer evaluations,
+#'   so the cap does not change their estimates.
+#'   A capped fit keeps the best estimates found so far,
+#'   and its draw enters `thetahatstar` like any other draw.
+#'   The element `exitflag` of the returned object holds
+#'   the optimizer's exit code for each replication:
+#'   1 to 4 when the fit converged,
+#'   5 when `maxeval` was reached,
+#'   6 when `maxtime` was reached,
+#'   and a negative value when the optimizer failed.
+#'   [print()] and [summary()] report the number of fits
+#'   that did not converge.
+#'   Set `maxeval = -1` to remove the cap.
 #'
 #' @return Returns an object
 #'   of class `bootstatespace` which is a list with the following elements:
@@ -28,6 +50,8 @@
 #'     \item{args}{Function arguments.}
 #'     \item{thetahatstar}{Sampling distribution of
 #'       \eqn{\boldsymbol{\hat{\theta}}}.}
+#'     \item{exitflag}{Exit code of the optimizer for each replication
+#'       (see Optimizer cap).}
 #'     \item{vcov}{Sampling variance-covariance matrix of
 #'       \eqn{\boldsymbol{\hat{\theta}}}.}
 #'     \item{est}{Vector of estimated
@@ -38,7 +62,7 @@
 #'
 #' @examples
 #' \dontrun{
-#' # prepare parameters
+#' # Prepare parameters --------------------------------------------------------
 #' ## number of individuals
 #' n <- 5
 #' ## time points
@@ -76,6 +100,7 @@
 #' theta <- 0.001 * diag(k)
 #' theta_l <- t(chol(theta))
 #'
+#' # Parametric bootstrap ------------------------------------------------------
 #' path <- tempdir()
 #'
 #' pb <- PBSSMOUFixed(
@@ -97,6 +122,8 @@
 #'   ncores = 1, # consider using multiple cores
 #'   seed = 42
 #' )
+#'
+#' # Methods -------------------------------------------------------------------
 #' print(pb)
 #' summary(pb)
 #' confint(pb)
@@ -132,12 +159,12 @@ PBSSMOUFixed <- function(R,
                          stopval = -9999,
                          ftol_rel = -1,
                          ftol_abs = -1,
-                         maxeval = as.integer(-1),
+                         maxeval = 10000L,
                          maxtime = -1,
                          ncores = NULL,
                          seed = NULL,
                          clean = TRUE) {
-  R <- as.integer(R)
+  R <- as.integer(x = R)
   stopifnot(R > 0)
   if (!type == 0) {
     stop(
@@ -188,8 +215,8 @@ PBSSMOUFixed <- function(R,
     clean = clean
   )
   par <- FALSE
-  if (!is.null(ncores)) {
-    ncores <- as.integer(ncores)
+  if (!is.null(x = ncores)) {
+    ncores <- as.integer(x = ncores)
     if (ncores > 1) {
       par <- TRUE
     }
@@ -315,27 +342,35 @@ PBSSMOUFixed <- function(R,
       seed = seed
     )
   }
+  exitflag <- vapply(
+    X = seq_along(along.with = output$thetahatstar),
+    FUN = .PBExitDynr,
+    FUN.VALUE = numeric(length = 1),
+    path = path,
+    prefix = prefix
+  )
   out <- list(
     call = match.call(),
     args = args,
     thetahatstar = output$thetahatstar,
+    exitflag = exitflag,
     vcov = stats::var(
-      do.call(
+      x = do.call(
         what = "rbind",
         args = output$thetahatstar
       )
     ),
-    est = output$prep$est[names(output$thetahatstar[[1]])],
+    est = output$prep$est[names(x = output$thetahatstar[[1]])],
     fun = "PBSSMOUFixed",
     method = "parametric"
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "bootstatespace",
-    class(out)
+    class(x = out)
   )
   if (clean) {
     unlink(
-      file.path(
+      x = file.path(
         path,
         paste0(
           prefix,

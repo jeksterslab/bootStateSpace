@@ -4,36 +4,36 @@
                          col_names) {
   y <- x[
     grep(
-      paste0(
+      pattern = paste0(
         "^",
         prefix,
         "_"
       ),
-      names(x)
+      x = names(x = x)
     )
   ]
   index <- do.call(
-    rbind,
-    strsplit(
-      names(y),
-      "_"
+    what = rbind,
+    args = strsplit(
+      x = names(x = y),
+      split = "_"
     )
   )
-  row <- as.numeric(index[, 2])
-  col <- as.numeric(index[, 3])
+  row <- as.numeric(x = index[, 2])
+  col <- as.numeric(x = index[, 3])
   y_matrix <- matrix(
     data = 0,
     nrow = max(row),
     ncol = max(col)
   )
-  for (i in seq_along(row)) {
+  for (i in seq_along(along.with = row)) {
     y_matrix[row[i], col[i]] <- y[i]
   }
-  if (!is.null(row_names)) {
-    rownames(y_matrix) <- row_names
+  if (!is.null(x = row_names)) {
+    rownames(x = y_matrix) <- row_names
   }
-  if (!is.null(col_names)) {
-    colnames(y_matrix) <- col_names
+  if (!is.null(x = col_names)) {
+    colnames(x = y_matrix) <- col_names
   }
   y_matrix
 }
