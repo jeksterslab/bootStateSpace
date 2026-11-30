@@ -47,7 +47,7 @@
 `#> [34] car_3.1-5           pillar_1.11.1       nloptr_2.2.1       `\
 `#> [37] tidyr_1.3.2         MASS_7.3-66         reformulas_0.4.4   `\
 `#> [40] iterators_1.0.14    abind_1.4-8         rpart_4.1.27       `\
-`#> [43] boot_1.3-32         rProject_0.0.82     mclust_6.1.4       `\
+`#> [43] boot_1.3-32         rProject_0.0.83     mclust_6.1.4       `\
 `#> [46] foreach_1.5.2       mitml_0.4-5         nlme_3.1-171       `\
 `#> [49] tidyselect_1.2.1    mvtnorm_1.5-0       stringi_1.8.9      `\
 `#> [52] dplyr_1.2.1         reshape2_1.4.5      purrr_1.2.2        `\
@@ -68,7 +68,7 @@
 `utils``::`[`installed.packages`](https://rdrr.io/r/utils/installed.packages.html)`(``)``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"Package"``, ``"Version"``)``]`\
 `#>                   Package             Version     `\
 `#> bootStateSpace    "bootStateSpace"    "1.0.3.9000"`\
-`#> rProject          "rProject"          "0.0.82"    `\
+`#> rProject          "rProject"          "0.0.83"    `\
 `#> abind             "abind"             "1.4-8"     `\
 `#> Amelia            "Amelia"            "1.8.3"     `\
 `#> arm               "arm"               "1.15-4"    `\
@@ -494,7 +494,7 @@
     #> Socket(s):                               1
     #> Stepping:                                0
     #> Frequency boost:                         enabled
-    #> CPU(s) scaling MHz:                      60%
+    #> CPU(s) scaling MHz:                      63%
     #> CPU max MHz:                             5060.9761
     #> CPU min MHz:                             1219.5129
     #> BogoMIPS:                                4990.62
@@ -529,6 +529,6 @@
 ## Memory
 
     #>                total        used        free      shared  buff/cache   available
-    #> Mem:            44Gi       5.6Gi        24Gi        21Mi        14Gi        38Gi
+    #> Mem:            44Gi       5.4Gi        25Gi        21Mi        14Gi        39Gi
     #> Swap:           22Gi          0B        22Gi
-    #> Total:          66Gi       5.6Gi        47Gi
+    #> Total:          66Gi       5.4Gi        47Gi
