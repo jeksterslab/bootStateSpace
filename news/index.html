@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">bootStateSpace</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.3.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,10 +35,11 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.0.3.9000" id="bootstatespace-1039000">bootStateSpace 1.0.3.9000<a class="anchor" aria-label="anchor" href="#bootstatespace-1039000"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.0.4" id="bootstatespace-104">bootStateSpace 1.0.4<a class="anchor" aria-label="anchor" href="#bootstatespace-104"></a></h2>
 <div class="section level3">
-<h3 id="development-1-0-3-9000">Development<a class="anchor" aria-label="anchor" href="#development-1-0-3-9000"></a></h3>
-<ul><li>The percentile and bias-corrected confidence intervals use nBootstrap’s sample quantiles in C++ (the arithmetic of <code>stats::quantile(type = 7)</code>); the package now imports Rcpp and links to Rcpp and RcppArmadillo.</li>
+<h3 id="patch-1-0-4">Patch<a class="anchor" aria-label="anchor" href="#patch-1-0-4"></a></h3>
+<ul><li>The package is now under the MIT license (was GPL (&gt;= 3)).</li>
+<li>The percentile and bias-corrected confidence intervals use nBootstrap’s sample quantiles in C++ (the arithmetic of <code>stats::quantile(type = 7)</code>); the package now imports Rcpp and links to Rcpp and RcppArmadillo.</li>
 <li>Fixed <code><a href="../reference/PBSSMFixed.html">PBSSMFixed()</a></code>, <code><a href="../reference/PBSSMVARFixed.html">PBSSMVARFixed()</a></code>, <code><a href="../reference/PBSSMOUFixed.html">PBSSMOUFixed()</a></code>, and <code><a href="../reference/PBSSMLinSDEFixed.html">PBSSMLinSDEFixed()</a></code> failing with the error <code>argument "fun" is missing</code> when <code>ncores &gt; 1</code> on Windows (the socket cluster passed <code>FUN</code> to <code><a href="https://rdrr.io/r/parallel/clusterApply.html" class="external-link">parallel::parLapply()</a></code>; present since the first release, 1.0.1).</li>
 <li>
 <code><a href="../reference/PBSSMFixed.html">PBSSMFixed()</a></code>, <code><a href="../reference/PBSSMVARFixed.html">PBSSMVARFixed()</a></code>, <code><a href="../reference/PBSSMOUFixed.html">PBSSMOUFixed()</a></code>, and <code><a href="../reference/PBSSMLinSDEFixed.html">PBSSMLinSDEFixed()</a></code>: <code>maxeval</code> defaults to <code>10000L</code> (was <code>-1</code>, no limit), so a bootstrap fit that does not converge stops after 10,000 evaluations instead of running without bound; converging fits are unchanged (help section “Optimizer cap”).</li>
@@ -47,10 +48,9 @@
 <li>Requires simStateSpace (&gt;= 1.2.17); the copy of its long-format helper is refreshed (same output, faster for large data).</li>
 <li>Documentation: the README and the landing vignette have an Example (<code><a href="../reference/PBSSMVARFixed.html">PBSSMVARFixed()</a></code>) and an Other Features table; the help pages of the bootstrap functions describe the parametric bootstrap, the sampling variance-covariance matrix, and the percentile and bias-corrected intervals; sectioned examples; the method pages cite the package paper.</li>
 <li>Tests: one test file per exported function, with the socket and fork paths on two cores; a results check of all exported functions and methods on fixed seeds (<code>.setup/tests-external/</code>).</li>
-</ul></div>
-<div class="section level3">
-<h3 id="patch-1-0-3-9000">Patch<a class="anchor" aria-label="anchor" href="#patch-1-0-3-9000"></a></h3>
-<ul><li>Minor edits to methods.</li>
+<li>Fixed the bootstrap fits failing (“cannot open the connection”) when the path of the temporary folder contains, for example, “so” after another character or a folder name ending in “c”: dynr edits the path of its model file with unescaped regular expressions. Each dynr model is now compiled in a folder of its own under <code><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir()</a></code>, from a relative file name, and the folder is removed after the fit; the working directory is restored.</li>
+<li>The <code><a href="../reference/PBSSMOUFixed.html">PBSSMOUFixed()</a></code> example uses <code>delta_t = 1.0</code> (was 0.10), so its bootstrap fits converge.</li>
+<li>Minor edits to methods.</li>
 </ul></div>
 </div>
     <div class="section level2">

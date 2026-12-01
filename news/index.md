@@ -1,9 +1,10 @@
 # Changelog
 
-## bootStateSpace 1.0.3.9000
+## bootStateSpace 1.0.4
 
-### Development
+### Patch
 
+- The package is now under the MIT license (was GPL (\>= 3)).
 - The percentile and bias-corrected confidence intervals use
   nBootstrap’s sample quantiles in C++ (the arithmetic of
   `stats::quantile(type = 7)`); the package now imports Rcpp and links
@@ -48,9 +49,18 @@
 - Tests: one test file per exported function, with the socket and fork
   paths on two cores; a results check of all exported functions and
   methods on fixed seeds (`.setup/tests-external/`).
-
-### Patch
-
+- Fixed the bootstrap fits failing (“cannot open the connection”) when
+  the path of the temporary folder contains, for example, “so” after
+  another character or a folder name ending in “c”: dynr edits the path
+  of its model file with unescaped regular expressions. Each dynr model
+  is now compiled in a folder of its own under
+  [`tempdir()`](https://rdrr.io/r/base/tempfile.html), from a relative
+  file name, and the folder is removed after the fit; the working
+  directory is restored.
+- The
+  [`PBSSMOUFixed()`](https://jeksterslab.github.io/bootStateSpace/reference/PBSSMOUFixed.md)
+  example uses `delta_t = 1.0` (was 0.10), so its bootstrap fits
+  converge.
 - Minor edits to methods.
 
 ## bootStateSpace 1.0.3
