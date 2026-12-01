@@ -552,7 +552,7 @@ The quantiles are of type 7, as in \code{\link[stats:quantile]{stats::quantile()
 n <- 5
 ## time points
 time <- 50
-delta_t <- 0.10
+delta_t <- 1.0
 ## dynamic structure
 p <- 2
 mu0 <- c(-3.0, 1.5)
