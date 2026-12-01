@@ -46,10 +46,27 @@
                   ftol_abs,
                   maxeval,
                   maxtime) {
-    temp <- tempdir()
-    on.exit(
-      expr = unlink(x = temp)
+    # dynr edits the path of `outfile` with unescaped regular expressions
+    # (`sub(".so", ...)` and `gsub(".c\\>", ...)`), which corrupt paths
+    # with, for example, "Xso" or a folder name ending in "c". Compile in
+    # a folder of our own, as the working directory, from a relative file
+    # name of letters, digits, and "_" only; restore the working directory
+    # and remove the folder on exit.
+    path <- normalizePath(path = path, mustWork = TRUE)
+    wd <- getwd()
+    temp <- tempfile(
+      pattern = "dynr-",
+      tmpdir = tempdir(check = TRUE)
     )
+    dir.create(path = temp, recursive = TRUE)
+    on.exit(
+      expr = {
+        setwd(dir = wd)
+        unlink(x = temp, recursive = TRUE)
+      },
+      add = TRUE
+    )
+    setwd(dir = temp)
     fn_data <- file.path(
       path,
       paste0(
@@ -82,10 +99,12 @@
       measurement = dynr_measurement,
       dynamics = dynr_dynamics,
       noise = dynr_noise,
-      outfile = tempfile(
-        pattern = "dynr_",
-        tmpdir = temp,
-        fileext = ".c"
+      outfile = paste0(
+        "dynr_",
+        i,
+        "_",
+        Sys.getpid(),
+        ".c"
       )
     )
     dynr_model@options$xtol_rel <- xtol_rel
