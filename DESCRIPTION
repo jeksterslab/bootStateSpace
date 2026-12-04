@@ -47,4 +47,4 @@ Suggests:
 SystemRequirements: GNU GSL (>= 2.5)
 Remotes:
     jeksterslab/simStateSpace
-Config/roxygen2/version: 8.1.1.9000
+Config/roxygen2/version: 8.1.2.9000
